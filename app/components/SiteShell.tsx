@@ -163,21 +163,24 @@ export function SiteShell({
       </a>
 
       {/* ── Top Nav ──
-          觸控目標：導覽每一格 min-h-11（44px）。響應式基線量到舊版膠囊約 30px 高，是每頁 <44px 目標數的主因。 */}
+          觸控目標：導覽每一格 min-h-11（44px）。響應式基線量到舊版膠囊約 30px 高，是每頁 <44px 目標數的主因。
+          11-23：再補 min-w-11。高度早就 44，但兩字項（開源／聯絡）只有 22～28px 寬、品牌字 41px 寬，
+          33 格每格都有 1～4 顆因寬度不到 44 被算進 small44；兩字項置中，間距看起來仍跟 gap-5 接近。
+          768 寬會多出約 58px，把右邊「找我聊聊」擠成 38px 寬、斷三行；所以 md 間距改 gap-3（lg 起維持 gap-5），CTA 加 nowrap。 */}
       <header className="sticky top-0 z-20 w-full">
         <nav className="w-full px-5 sm:px-6 py-2 flex items-center gap-4 sm:gap-6 plate-ink border-b border-[color:var(--border)]">
           <Link
             href={content.homeHref}
-            className="inline-flex min-h-11 items-center font-bold tracking-widest text-lg steel-text"
+            className="inline-flex min-h-11 min-w-11 items-center font-bold tracking-widest text-lg steel-text"
           >
             {content.brand}
           </Link>
-          <div className="hidden md:flex gap-5 text-sm text-[color:var(--fg-1)] ml-4">
+          <div className="hidden md:flex md:gap-3 lg:gap-5 text-sm text-[color:var(--fg-1)] ml-4">
             {content.nav.map((link) => (
               <NavLink
                 key={link.href}
                 href={link.href}
-                className={`inline-flex min-h-11 items-center hover:text-[color:var(--link)] ${navCurrentClass}`}
+                className={`inline-flex min-h-11 min-w-11 items-center justify-center hover:text-[color:var(--link)] ${navCurrentClass}`}
               >
                 {link.label}
               </NavLink>
@@ -189,7 +192,7 @@ export function SiteShell({
           )}
           <Link
             href={content.headerCta.href}
-            className="inline-flex min-h-11 items-center text-xs px-3 rounded-md btn-ghost transition"
+            className="inline-flex min-h-11 items-center text-xs px-3 rounded-md btn-ghost transition whitespace-nowrap"
           >
             {content.headerCta.label}
           </Link>
