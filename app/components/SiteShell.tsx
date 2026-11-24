@@ -166,7 +166,8 @@ export function SiteShell({
           觸控目標：導覽每一格 min-h-11（44px）。響應式基線量到舊版膠囊約 30px 高，是每頁 <44px 目標數的主因。
           11-23：再補 min-w-11。高度早就 44，但兩字項（開源／聯絡）只有 22～28px 寬、品牌字 41px 寬，
           33 格每格都有 1～4 顆因寬度不到 44 被算進 small44；兩字項置中，間距看起來仍跟 gap-5 接近。
-          768 寬會多出約 58px，把右邊「找我聊聊」擠成 38px 寬、斷三行；所以 md 間距改 gap-3（lg 起維持 gap-5），CTA 加 nowrap。 */}
+          11-24：這排改成 lg（1024）才出現。768～820 寬塞不下（中文八項、英文七項），中文有 5 項、英文有 3 項加語言鈕斷成兩行（實量），
+          lg 以下改走下面那排，sm 起一行放得下。CTA 維持 nowrap。 */}
       <header className="sticky top-0 z-20 w-full">
         <nav className="w-full px-5 sm:px-6 py-2 flex items-center gap-4 sm:gap-6 plate-ink border-b border-[color:var(--border)]">
           <Link
@@ -175,7 +176,7 @@ export function SiteShell({
           >
             {content.brand}
           </Link>
-          <div className="hidden md:flex md:gap-3 lg:gap-5 text-sm text-[color:var(--fg-1)] ml-4">
+          <div className="hidden lg:flex gap-5 text-sm text-[color:var(--fg-1)] ml-4">
             {content.nav.map((link) => (
               <NavLink
                 key={link.href}
@@ -199,7 +200,7 @@ export function SiteShell({
         </nav>
       </header>
 
-      {/* 手機那排。上面那排在 md 以下整個 hidden,沒有漢堡選單,
+      {/* 手機與平板那排。上面那排在 lg 以下整個 hidden,沒有漢堡選單,
           等於窄螢幕只到得了首頁跟 /contact。這排補上。
           原本用橫向捲動,但捲軸是藏起來的:375px 下這排內容寬 535px、
           可視只有 373px,「關於 ZAX」跟「聯絡」被切在右邊界外,
@@ -209,7 +210,7 @@ export function SiteShell({
           現在捲下去只留上面那排品牌＋CTA,這排跟內容一起捲走。 */}
       <nav
         aria-label={content.mobileNavLabel}
-        className="md:hidden w-full plate-ink border-b border-[color:var(--border)]"
+        className="lg:hidden w-full plate-ink border-b border-[color:var(--border)]"
       >
         <div className="flex flex-wrap gap-x-1.5 px-5 py-1 text-xs text-[color:var(--fg-1)]">
           {content.nav.map((link) => (
