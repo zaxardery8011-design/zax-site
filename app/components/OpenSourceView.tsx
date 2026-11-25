@@ -10,6 +10,11 @@ import { SectionHeader } from "./SectionHeader";
 
 // 開源頁版面（中英共用）。字全部從 OpenSourceContent 來。
 
+// repo 卡的主要動作（GitHub →／看本機任務引擎 →）：原本只有一行字高 20px（1125 實量），拉到 44px 觸控高。
+// 多出的 24px 上下各 12px：上面由佐證段 mb-4→mb-1 讓出，下面由 -mb-3 吃進卡片內距，字的位置和卡片高度都不變。
+const repoLinkClass =
+  "mt-auto -mb-3 flex min-h-11 items-center text-sm text-[color:var(--link)]";
+
 function Badge({
   children,
   tone = "plain",
@@ -102,7 +107,7 @@ export async function OpenSourceView({ content }: { content: OpenSourceContent }
                   ) : null}
                 </div>
 
-                <p className="text-xs text-[color:var(--fg-1)] mb-4">
+                <p className="text-xs text-[color:var(--fg-1)] mb-1">
                   {labels.evidence}
                   {prefixGap(labels.evidence)}
                   <a
@@ -116,7 +121,7 @@ export async function OpenSourceView({ content }: { content: OpenSourceContent }
                 </p>
 
                 {repo.kind === "internal" ? (
-                  <Link href={repo.url} className="mt-auto text-sm text-[color:var(--link)]">
+                  <Link href={repo.url} className={repoLinkClass}>
                     {labels.internalLink}
                   </Link>
                 ) : (
@@ -124,7 +129,7 @@ export async function OpenSourceView({ content }: { content: OpenSourceContent }
                     href={goHref(repo.url, "open-source")}
                     target="_blank"
                     rel="noopener"
-                    className="mt-auto text-sm text-[color:var(--link)]"
+                    className={repoLinkClass}
                   >
                     {labels.externalLink}
                   </a>
