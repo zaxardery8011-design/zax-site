@@ -67,6 +67,9 @@ export async function OpenSourceView({ content }: { content: OpenSourceContent }
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {repos.map((repo, i) => {
             const meta = metas[i];
+            // 14 張卡的主要連結字都一樣（GitHub →），報讀器連結清單分不出是哪個 repo（1126）。
+            // 用 aria-describedby 指回卡片 h3，報讀器會念「GitHub →，<repo 名>」；不動文案、不動外觀。
+            const nameId = `repo-name-${repo.repo.replace(/[^A-Za-z0-9_-]/g, "-")}`;
             return (
               <Card
                 key={repo.repo}
@@ -78,7 +81,7 @@ export async function OpenSourceView({ content }: { content: OpenSourceContent }
                   {meta ? <Badge>★ {meta.stars}</Badge> : null}
                   <Badge tone="primary">{repo.license}</Badge>
                 </div>
-                <h3 className="text-xl font-bold mb-2 text-[color:var(--fg-0)]">
+                <h3 id={nameId} className="text-xl font-bold mb-2 text-[color:var(--fg-0)]">
                   {repo.name}
                 </h3>
                 {meta ? (
@@ -121,7 +124,7 @@ export async function OpenSourceView({ content }: { content: OpenSourceContent }
                 </p>
 
                 {repo.kind === "internal" ? (
-                  <Link href={repo.url} className={repoLinkClass}>
+                  <Link href={repo.url} className={repoLinkClass} aria-describedby={nameId}>
                     {labels.internalLink}
                   </Link>
                 ) : (
@@ -130,6 +133,7 @@ export async function OpenSourceView({ content }: { content: OpenSourceContent }
                     target="_blank"
                     rel="noopener"
                     className={repoLinkClass}
+                    aria-describedby={nameId}
                   >
                     {labels.externalLink}
                   </a>
