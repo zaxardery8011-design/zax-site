@@ -189,9 +189,9 @@ export default function Products() {
       <section className="px-5 sm:px-6 py-12 max-w-5xl mx-auto w-full">
         <Card className="p-6">
           <div className="text-xs tracking-[0.3em] text-[color:var(--label)] mb-4">CONTACT</div>
-          <div className="grid md:grid-cols-2 gap-4 text-sm">
+          <div className="grid md:grid-cols-2 gap-x-4 text-sm">
             {contactItems.map((item) => (
-              <div key={item.label} className="flex gap-3">
+              <div key={item.label} className="flex min-h-11 items-center gap-3">
                 <span className="text-[color:var(--fg-2)] w-20 shrink-0 text-xs">
                   {item.label}
                 </span>
@@ -200,7 +200,7 @@ export default function Products() {
                     href={item.href}
                     target={item.href.startsWith("http") ? "_blank" : undefined}
                     rel={item.href.startsWith("http") ? "noopener" : undefined}
-                    className="text-[color:var(--link)] hover:underline"
+                    className="inline-flex min-h-11 items-center text-[color:var(--link)] hover:underline"
                   >
                     {item.value}
                   </a>
