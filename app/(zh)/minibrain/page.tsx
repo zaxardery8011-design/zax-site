@@ -213,7 +213,7 @@ export default function MiniBrainPage() {
             href={REPO_URL}
             target="_blank"
             rel="noopener"
-            className="text-xs px-3 py-1.5 rounded border border-[color:var(--border)] text-[color:var(--fg-0)] hover:text-[color:var(--link)] transition"
+            className="relative text-xs px-3 py-1.5 rounded border border-[color:var(--border)] text-[color:var(--fg-0)] hover:text-[color:var(--link)] transition before:absolute before:inset-x-0 before:-inset-y-2 before:content-['']"
           >
             看原始碼 repo
           </a>
@@ -239,7 +239,7 @@ export default function MiniBrainPage() {
             </pre>
 
             <details className="mt-5 rounded-lg border border-[color:var(--border)] bg-[color:var(--metal-ink)] on-ink p-4">
-              <summary className="cursor-pointer text-sm font-semibold text-[color:var(--link)]">
+              <summary className="-my-3 cursor-pointer py-3 text-sm font-semibold text-[color:var(--link)]">
                 展開看它會請 AI 做哪些步驟，包含失敗時怎麼處理
               </summary>
               <pre className="mt-4 max-h-[34rem] overflow-x-auto whitespace-pre-wrap text-sm leading-relaxed text-[color:var(--fg-1)]">
