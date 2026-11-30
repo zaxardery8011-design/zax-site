@@ -164,7 +164,7 @@ export function NewsletterSignup({ compact = false, source }: NewsletterSignupPr
           </p>
           <Link
             href="/checklist"
-            className="mt-5 inline-flex text-sm font-semibold text-[color:var(--link)] hover:underline"
+            className="relative mt-5 inline-flex text-sm font-semibold text-[color:var(--link)] hover:underline before:absolute before:inset-x-0 before:-inset-y-3 before:content-['']"
           >
             看 AI agent 紀律檢查表 →
           </Link>
