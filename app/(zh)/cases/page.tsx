@@ -101,7 +101,7 @@ const REAL_CASES: RealCase[] = [
           href="https://lc.zaxtw.com"
           target="_blank"
           rel="noopener"
-          className="text-[color:var(--link)] hover:underline"
+          className="relative text-[color:var(--link)] hover:underline before:absolute before:inset-x-0 before:-inset-y-[14px] before:content-['']"
         >
           lc.zaxtw.com
         </a>
@@ -206,7 +206,7 @@ const REAL_CASES: RealCase[] = [
           href="https://github.com/zaxardery8011-design/soplint"
           target="_blank"
           rel="noopener"
-          className="text-[color:var(--link)] hover:underline"
+          className="relative text-[color:var(--link)] hover:underline before:absolute before:inset-x-0 before:-inset-y-[14px] before:content-['']"
         >
           github.com/zaxardery8011-design/soplint
         </a>
