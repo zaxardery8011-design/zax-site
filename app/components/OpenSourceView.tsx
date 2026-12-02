@@ -110,6 +110,9 @@ export async function OpenSourceView({ content }: { content: OpenSourceContent }
                   ) : null}
                 </div>
 
+                {/* 佐證連結原本點擊區只有一行字高 16px（1202 實量，14 張卡全是）。
+                    行內元素的上下 padding 不改行高、不推版面，但算點擊區：上面借快速開始區塊的 mb-4（16px）拿 14px，
+                    下面只拿 4px（mb-1），再多就會蓋到下方主要連結的 44px 區、搶走它的點擊。合計 34px，過 WCAG 2.5.8 的 24px。 */}
                 <p className="text-xs text-[color:var(--fg-1)] mb-1">
                   {labels.evidence}
                   {prefixGap(labels.evidence)}
@@ -117,7 +120,7 @@ export async function OpenSourceView({ content }: { content: OpenSourceContent }
                     href={repo.evidence.href}
                     target={repo.evidence.href.startsWith("https://") ? "_blank" : undefined}
                     rel={repo.evidence.href.startsWith("https://") ? "noopener" : undefined}
-                    className="underline underline-offset-2 text-[color:var(--link)]"
+                    className="pt-[14px] pb-1 underline underline-offset-2 text-[color:var(--link)]"
                   >
                     {repo.evidence.label}
                   </a>
