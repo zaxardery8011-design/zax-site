@@ -327,6 +327,9 @@ export async function HomeView({ content }: { content: HomeContent }) {
                     {item.result}
                   </p>
                 </div>
+                {/* 證據連結是 text-xs 行內字，點擊區只有約 16px 高。行內上下 padding 不改行高、不推版面，但算點擊區：
+                    上面吃 mt-4 的 16px 空白拿 14px；下面拿 14px，落在 CardLink 的 pt-6（24px）裡，碰不到它的文字。
+                    z-10 讓它蓋在整卡連結的 ::after 上面，所以這 28px 歸證據連結。 */}
                 <p className="mt-4 text-xs text-[color:var(--fg-1)]">
                   {s4OpenSource.labels.evidence}
                   {prefixGap(s4OpenSource.labels.evidence)}
@@ -334,7 +337,7 @@ export async function HomeView({ content }: { content: HomeContent }) {
                     href={item.evidence.href}
                     target={isExternalHref(item.evidence.href) ? "_blank" : undefined}
                     rel={isExternalHref(item.evidence.href) ? "noopener" : undefined}
-                    className="relative z-10 underline underline-offset-2 text-[color:var(--link)]"
+                    className="relative z-10 py-[14px] underline underline-offset-2 text-[color:var(--link)]"
                   >
                     {item.evidence.label}
                   </a>
