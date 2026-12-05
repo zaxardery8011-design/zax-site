@@ -112,15 +112,18 @@ export async function OpenSourceView({ content }: { content: OpenSourceContent }
 
                 {/* 佐證連結原本點擊區只有一行字高 16px（1202 實量，14 張卡全是）。
                     行內元素的上下 padding 不改行高、不推版面，但算點擊區：上面借快速開始區塊的 mb-4（16px）拿 14px，
-                    下面只拿 4px（mb-1），再多就會蓋到下方主要連結的 44px 區、搶走它的點擊。合計 34px，過 WCAG 2.5.8 的 24px。 */}
-                <p className="text-xs text-[color:var(--fg-1)] mb-1">
+                    下面只拿 4px（mb-1），再多就會蓋到下方主要連結的 44px 區、搶走它的點擊。合計 34px，過 WCAG 2.5.8 的 24px。
+                    1205：34px 還差 10px 才到 44。往上借會蓋到可橫向捲動的 pre，往下借會蓋到主要連結，
+                    所以改成把段落下距 mb-1 加到 mb-[14px]，連結下 padding 同步 14px：14＋16＋14＝44，不跟任何東西重疊。
+                    代價是每張卡高 10px（只在版面多 10px 空白，文字不動）。 */}
+                <p className="text-xs text-[color:var(--fg-1)] mb-[14px]">
                   {labels.evidence}
                   {prefixGap(labels.evidence)}
                   <a
                     href={repo.evidence.href}
                     target={repo.evidence.href.startsWith("https://") ? "_blank" : undefined}
                     rel={repo.evidence.href.startsWith("https://") ? "noopener" : undefined}
-                    className="pt-[14px] pb-1 underline underline-offset-2 text-[color:var(--link)]"
+                    className="pt-[14px] pb-[14px] underline underline-offset-2 text-[color:var(--link)]"
                   >
                     {repo.evidence.label}
                   </a>
