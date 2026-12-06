@@ -190,9 +190,12 @@ export async function OpenSourceView({ content }: { content: OpenSourceContent }
         {content.contactLine ? (
           <p className="mt-6 text-sm text-[color:var(--fg-1)] leading-relaxed">
             {content.contactLine.lead}
+            {/* 18px line box + 13px ::before above/below = 44px hit area; the card grid sits 24px above (mt-6),
+                so the extension never reaches it. Same pattern as the cases footer links. whitespace-nowrap keeps the
+                link one fragment: at 375px it used to wrap, and an inline ::before split over two lines has no width. */}
             <Link
               href={content.contactLine.link.href}
-              className="text-[color:var(--link)] hover:underline"
+              className="relative whitespace-nowrap text-[color:var(--link)] hover:underline before:absolute before:inset-x-0 before:-inset-y-[13px] before:content-['']"
             >
               {content.contactLine.link.label}
             </Link>
