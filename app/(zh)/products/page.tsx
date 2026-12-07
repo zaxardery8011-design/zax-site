@@ -178,7 +178,9 @@ export default function Products() {
             href="https://line.me/R/ti/p/@hlc2703600"
             target="_blank"
             rel="noopener"
-            className="text-[color:var(--link)] hover:underline"
+            // 18px line box -> 44px tap target via a 13px ::before above/below (same as the
+            // open-source contact link); nowrap keeps it one fragment so it also works at 375px.
+            className="relative whitespace-nowrap text-[color:var(--link)] hover:underline before:absolute before:inset-x-0 before:-inset-y-[13px] before:content-['']"
           >
             LINE @hlc2703600
           </a>
