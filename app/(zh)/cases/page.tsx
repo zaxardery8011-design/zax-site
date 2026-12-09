@@ -266,7 +266,7 @@ function soplintCards(meta: RepoMeta | null): SummaryCard[] {
           href="https://github.com/zaxardery8011-design/soplint/actions"
           target="_blank"
           rel="noopener"
-          className="text-[color:var(--link)] hover:underline"
+          className="relative whitespace-nowrap text-[color:var(--link)] hover:underline before:absolute before:inset-x-0 before:-inset-y-[13px] before:content-['']"
         >
           連結在這
         </a>

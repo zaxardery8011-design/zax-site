@@ -265,7 +265,7 @@ export default function MiniBrainPage() {
                 href={INSTALL_DOC_URL}
                 target="_blank"
                 rel="noopener"
-                className="text-[color:var(--link)] underline underline-offset-4"
+                className="relative whitespace-nowrap text-[color:var(--link)] underline underline-offset-4 before:absolute before:inset-x-0 before:-inset-y-[13px] before:content-['']"
               >
                 官方安裝手冊 §2
               </a>{" "}
