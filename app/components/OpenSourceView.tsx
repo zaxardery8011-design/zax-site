@@ -68,11 +68,13 @@ export async function OpenSourceView({ content }: { content: OpenSourceContent }
                 <div className="flex flex-wrap items-center gap-2 mb-4">
                   {repo.kind === "internal" ? <Badge>{labels.featured}</Badge> : null}
                   {meta ? <Badge>★ {meta.stars}</Badge> : null}
-                  <Badge tone="primary">{repo.license}</Badge>
                 </div>
                 <h3 className="text-xl font-bold mb-2 text-[color:var(--fg-0)]">
                   {repo.name}
                 </h3>
+                <div className="mb-3">
+                  <Badge tone="primary">{repo.license}</Badge>
+                </div>
                 {meta ? (
                   <div className="text-xs text-[color:var(--fg-1)] mb-3">
                     {labels.updated}{" "}

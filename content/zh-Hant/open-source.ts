@@ -32,7 +32,7 @@ export const openSource: OpenSourceContent = {
       start:
         // 跟 /minibrain 路線 B 同一套（官方 docs/zh-TW/install.md），不再寫 npm start（回歸 #23）。
         "git clone https://github.com/zaxardery8011-design/aiwff-runtime\ncd aiwff-runtime\ncp .env.example .env\nnpm run doctor\nnpm run demo\nnpm run verify-demo\nnpm run web",
-      startNote: "Windows 寫法和每一步說明看 /minibrain。",
+      startNote: "不會寫程式？先從 LINE 實驗室開始，不用安裝：/minibrain#line-lab。Windows 寫法和每一步說明看 /minibrain。",
       evidence: {
         label: "測試在 GitHub Actions，連結在這。過不過以那個頁面當下的結果為準。",
         href: "https://github.com/zaxardery8011-design/aiwff-runtime/actions",

@@ -150,6 +150,13 @@ export default function MiniBrainPage() {
             <p className="text-base md:text-lg text-[color:var(--fg-1)] leading-relaxed max-w-3xl mb-6">
               引擎。預設 mock，不叫任何模型。要真的跑，設 ENABLE_REAL_CLAUDE_WORKER=1。這版用 CLAUDE_CMD 啟動 Claude CLI，參數帶 --print。另外有一條 OpenAI 相容端點，預設關閉，沒有工具，只把回覆寫成檔。Gemini 與 Codex 在 README 寫成以後再加。這版沒把它們接成 worker。
             </p>
+            <p className="text-base text-[color:var(--fg-1)] leading-relaxed mb-6">
+              不會寫程式？先從{" "}
+              <a href="#line-lab" className="text-[color:var(--link)] underline underline-offset-4">
+                LINE 實驗室
+              </a>{" "}
+              開始，不用安裝。
+            </p>
             <BillingCallout />
           </div>
 
@@ -186,6 +193,29 @@ export default function MiniBrainPage() {
               </p>
             </Card>
           ))}
+        </div>
+      </section>
+
+      <section id="line-lab" className="px-5 sm:px-6 py-16 max-w-5xl mx-auto w-full">
+        <div className="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-center rounded-xl border border-[color:var(--label)]/30 bg-[color:var(--label)]/10 p-6 sm:p-8">
+          <div>
+            <div className="text-xs tracking-[0.3em] text-[color:var(--label)] mb-3">
+              TRY FIRST
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold mb-4">
+              不想自己裝？先玩玩看
+            </h2>
+            <p className="text-[color:var(--fg-1)] leading-relaxed max-w-3xl">
+              不確定合不合用、或懶得碰命令列，可以先到 LINE 實驗室，跟一個跑起來的 LINE 分身聊，體驗過再決定要不要自己裝。
+            </p>
+          </div>
+          <CTAButton
+            href={LINE_URL}
+            target="_blank"
+            className="w-full justify-center sm:w-fit"
+          >
+            加 LINE 實驗室
+          </CTAButton>
         </div>
       </section>
 
@@ -327,29 +357,6 @@ export default function MiniBrainPage() {
               </span>
             </Card>
           ))}
-        </div>
-      </section>
-
-      <section className="px-5 sm:px-6 py-16 max-w-5xl mx-auto w-full">
-        <div className="grid gap-5 lg:grid-cols-[1fr_auto] lg:items-center rounded-xl border border-[color:var(--label)]/30 bg-[color:var(--label)]/10 p-6 sm:p-8">
-          <div>
-            <div className="text-xs tracking-[0.3em] text-[color:var(--label)] mb-3">
-              TRY FIRST
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-bold mb-4">
-              不想自己裝？先玩玩看
-            </h2>
-            <p className="text-[color:var(--fg-1)] leading-relaxed max-w-3xl">
-              不確定合不合用、或懶得碰命令列，可以先到 LINE 實驗室，跟一個跑起來的 LINE 分身聊，體驗過再決定要不要自己裝。
-            </p>
-          </div>
-          <CTAButton
-            href={LINE_URL}
-            target="_blank"
-            className="w-full justify-center sm:w-fit"
-          >
-            加 LINE 實驗室
-          </CTAButton>
         </div>
       </section>
 

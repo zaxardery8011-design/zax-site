@@ -21,9 +21,9 @@ export const servicePackages = [
     name: "LINE 分身架設",
     summary: "把品牌或個人資料接進 LINE bot,先做一個可上線、可自己維護的 AI 分身。",
     bullets: [
-      "協助申請 Messaging API 與 webhook 上線",
-      "填寫 env、persona、knowledge 基礎資料",
-      "交付使用教學,不含後續代管維運",
+      "協助申請 Messaging API，交付上線的 webhook",
+      "交付填好的 env、persona、knowledge 基礎資料",
+      "交付一份使用教學,不含後續代管維運",
     ],
     receipt:
       "交付時你拿到哪些收據。上線的 webhook。填好的 env、persona、knowledge。一份使用教學。",
