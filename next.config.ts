@@ -33,10 +33,14 @@ const securityHeaders = [
   { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
   { key: "X-Frame-Options", value: "DENY" },
   // 只關站上用不到的功能。clipboard-write 不關：/minibrain 的「複製安裝提示」要用。
+  // 2026-12-14 拿掉 browsing-topics=()：Chrome 已把 Topics API 連同這個 policy 名稱移除
+  // （blink-dev「Intent to Deprecate and Remove: Topics API」：M144 棄用、M150 移除），
+  // 新版 Chrome 看不懂這個名稱，每一頁都在 console 報「Unrecognized feature: 'browsing-topics'」；
+  // Firefox／Safari 從來沒實作。留著沒有任何保護作用，只會每頁多一條警告。
   {
     key: "Permissions-Policy",
     value:
-      "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), bluetooth=(), midi=(), magnetometer=(), gyroscope=(), accelerometer=(), display-capture=(), browsing-topics=()",
+      "camera=(), microphone=(), geolocation=(), payment=(), usb=(), serial=(), hid=(), bluetooth=(), midi=(), magnetometer=(), gyroscope=(), accelerometer=(), display-capture=()",
   },
   { key: "Cross-Origin-Opener-Policy", value: "same-origin" },
   { key: "Content-Security-Policy-Report-Only", value: cspReportOnly },
