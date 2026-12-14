@@ -108,7 +108,7 @@ export const openSource: OpenSourceContent = {
       repo: "zaxardery8011-design/aiwff-mini",
       license: "Apache-2.0",
       kind: "external",
-      pitch: "跑在自己電腦上的設定與記憶檔。它是誰、你是誰，寫在檔裡。檔被改會告警。",
+      pitch: "跑在自己電腦上的設定與記憶檔。它是誰、你是誰，寫在檔裡。檔被改會告警。aiwff-mini 與 /minibrain 頁介紹的本機任務引擎 aiwff-runtime 是不同專案。",
       start: "Read README.md in this folder and install aiwff-mini for me.",
       startNote:
         "把這句貼給你的 AI 工具（Claude Code、Codex、Cursor 等），它會先列出要建立的檔、等你同意才裝。需要 PowerShell 7。",

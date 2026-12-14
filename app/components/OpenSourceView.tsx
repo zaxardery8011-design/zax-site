@@ -30,6 +30,10 @@ function Badge({
 export async function OpenSourceView({ content }: { content: OpenSourceContent }) {
   const { hero, reposSection, repos, labels, allRepos } = content;
   const metas = await fetchRepoMetas(repos.map((r) => r.repo));
+  // The shared view receives localized content without a locale prop.
+  const projectCount = /\p{Script=Han}/u.test(reposSection.title)
+    ? `共 ${repos.length} 個公開專案`
+    : `${repos.length} public projects`;
 
   return (
     <main className="flex flex-col w-full overflow-x-hidden">
@@ -54,8 +58,10 @@ export async function OpenSourceView({ content }: { content: OpenSourceContent }
         <SectionHeader
           badge={reposSection.badge}
           title={reposSection.title}
-          titleClassName="mb-10"
-        />
+          titleClassName="mb-4"
+        >
+          {projectCount}
+        </SectionHeader>
         <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
           {repos.map((repo, i) => {
             const meta = metas[i];
