@@ -1,64 +1,88 @@
-# 驗證紀錄
+# 驗證紀錄（r2）
 
-基底：origin/master 3f17292。模式：implementation。任務原工作區只讀；只在指定 worktree 修改。
+模式：implementation。來源：C:\AIWFF\codex_bus\to_codex\20261218_1300_zax_site_verification_labels_r2.md，tle_075969。所有專案命令 cwd=D:\AIWFF_work\zax_site_verify_labels_20261218。
 
 ## 命令、預期、實際、通過
-所有下列專案命令的 cwd：D:\AIWFF_work\zax_site_verify_labels_20261218。
 
 | 命令 / 項目 | 預期 | 實際 | 通過 |
 | --- | --- | --- | --- |
 | git -C D:\AIWFF_work\zax_site_verify_labels_20261218 diff --check | exit 0 | exit 0，無輸出 | 是 |
-| node -（下方完整 stdin） | exit 0 | exit 0，TSX 語法、九組標示、九項 TODO、原文未刪全部通過 | 是，僅靜態檢查 |
-| npm.cmd --prefix D:\AIWFF_work\zax_site_verify_labels_20261218 run build | exit 0 | exit 1，next 找不到 | 否 |
-| 檢查 package.json scripts.lint | 有則執行 | 沒有 lint script，未執行 lint | 不適用 |
-| npm.cmd --prefix D:\AIWFF_work\zax_site_verify_labels_20261218 run dev -- --hostname 127.0.0.1 --port 3198 | 本機頁面啟動 | exit 1，next 找不到 | 否 |
-| _preview_cases.png | 真實案例頁截圖且 >10000 bytes | 未產生；預覽無法啟動 | 否 |
+| C:\Program Files\Git\usr\bin\grep.exe -n "TODO" "app/(zh)/cases/page.tsx" | 0 筆 | exit 1，stdout/stderr 空 | 是 |
+| C:\Program Files\Git\usr\bin\grep.exe -n "production" "app/(zh)/cases/page.tsx" | 列出剩餘處 | exit 1，stdout/stderr 空；移除 LINC STATUS 卡後無剩餘 | 是 |
+| npm.cmd run build | exit 0 | exit 0，Next.js 16.4.5 production build 與 TypeScript 通過 | 是 |
+| node node_modules/next/dist/bin/next start -p 3912 --hostname 127.0.0.1 | 可用預覽 | Ready，GET /cases HTTP 200 | 是 |
+| python -（下方 Playwright stdin） | /cases 真實全頁圖 >10000 bytes | Edge headless，1440×7030，1,335,356 bytes；九組標示與指定文案檢查通過 | 是 |
+| 視覺檢視 _preview_cases_r2.png | 完整頁面 | 已用 view_image 檢視；九項卡片與頁尾完整 | 是 |
+| package.json scripts.lint | 有則執行 | 無 lint script | 不適用 |
 
-build 與 dev 實際由 Python subprocess 在上述 cwd 執行 npm.cmd run build / npm.cmd run dev -- --hostname 127.0.0.1 --port 3198；上表 --prefix 為等價重現命令。依任務限制未安裝依賴。原工作區雖有依賴，Next 是 16.3.8，與本分支宣告 16.4.5 不同，未借用。未完成 build、全專案型別檢查、視覺與互動驗證。
+兩個 grep 原始 stdout 都是空字串，stderr 也空；grep exit 1 表示沒有匹配，非執行錯誤。完整 build log：_build_r2.log。主腦已裝依賴，本輪沒有安裝任何套件，也未修改 lockfile。
 
-## 靜態檢查的完整 stdin
-透過 node - 執行，TypeScript 僅讀原工作區既有套件，沒有安裝或修改原工作區：
+第一次驗證包裝在 build 成功（exit 0）後，列印尾端 Unicode 字元時發生 cp950 UnicodeEncodeError，包裝 Python exit 1；不是 build 失敗。已用 Get-Content -LiteralPath _build_r2.log -Tail 20 讀回，未因列印錯誤重跑 build。最初讀 Next 指南誤用 page.mdx 路徑而失敗，已找到並讀取實際 page.md 後才改碼。
 
-```js
-const ts = require('C:/Users/User/Desktop/AIWORK/zax-site/node_modules/typescript');
-const fs = require('fs');
-const cp = require('child_process');
-const root = 'D:/AIWFF_work/zax_site_verify_labels_20261218';
-const name = 'app/(zh)/cases/page.tsx';
-const source = fs.readFileSync(`${root}/${name}`, 'utf8');
-const result = ts.transpileModule(source, {fileName: name, compilerOptions: {jsx: ts.JsxEmit.Preserve, target: ts.ScriptTarget.ES2020}, reportDiagnostics: true});
-const errors = result.diagnostics.filter(d => d.category === ts.DiagnosticCategory.Error);
-if(errors.length) throw new Error(ts.formatDiagnosticsWithColorAndContext(errors,{getCanonicalFileName: f=>f,getCurrentDirectory:()=>root,getNewLine:()=> '\n'}));
-const file = ts.createSourceFile(name, source, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
-let count = 0;
-function visit(n) {
-  if(ts.isPropertyAssignment(n) && n.name.getText(file)==='verification') count++;
-  if(ts.isJsxSelfClosingElement(n) && n.tagName.getText(file)==='VerificationStatusLine' && n.attributes.properties.some(a=>ts.isJsxAttribute(a) && a.name.getText(file)==='status')) count++;
-  ts.forEachChild(n,visit);
+## 無頭瀏覽器命令
+
+以 PowerShell here-string 傳給 `python -`，使用既有 Python Playwright 與已安裝 Edge，沒有下載瀏覽器或套件。實跑包括九組狀態及全部指定文字檢查；以下為相同啟動與截圖方式：
+
+```python
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+root = Path(r'D:\AIWFF_work\zax_site_verify_labels_20261218')
+with sync_playwright() as pw:
+    browser = pw.chromium.launch(executable_path=r'C:\Program Files (x86)\Microsoft\Edge\Application\msedge.exe', headless=True)
+    page = browser.new_page(viewport={'width': 1440, 'height': 1000}, device_scale_factor=1)
+    response = page.goto('http://127.0.0.1:3912/cases', wait_until='networkidle')
+    page.evaluate('document.fonts.ready')
+    text = page.locator('main').inner_text()
+    assert response.status == 200
+    assert 'TODO' not in text and 'production' not in text and 'Live (login required)' not in text
+    assert text.count('狀態：') == text.count('已驗：') == text.count('還沒驗：') == 9
+    assert text.count('自用中') == 4
+    assert '3 分鐘' not in text and '幾分鐘' not in text
+    page.screenshot(path=str(root / '_preview_cases_r2.png'), full_page=True)
+    assert (root / '_preview_cases_r2.png').stat().st_size > 10000
+    browser.close()
+```
+
+本次只驗網站呈現；頁面所引 CI、LINE 入口與 LINC HTTP 530 依派工中的主腦當場實測，沒有重新測產品操作流程。
+
+## 預覽原始結果
+```json
+{
+  "url": "http://127.0.0.1:3912/cases",
+  "http_status": 200,
+  "status_groups": 9,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "document_height": 7030,
+  "screenshot_bytes": 1335356
 }
-visit(file);
-if(count!==9) throw new Error(`Expected nine status groups, got ${count}`);
-if((source.match(/TODO\(隊長確認\)/g)||[]).length!==9) throw new Error('Expected nine TODOs');
-const before=cp.execFileSync('git',['show',`HEAD:${name}`],{cwd:root,encoding:'utf8'});
-const removed=cp.execFileSync('git',['diff','--unified=0','--',name],{cwd:root,encoding:'utf8'}).split('\n').filter(l=>l.startsWith('-')&&!l.startsWith('---'));
-if(removed.length) throw new Error('Original source lines changed: '+removed.join('\n'));
-console.log('PASS: TSX syntax (transpile only, not project typecheck); nine status groups; nine TODOs; zero original lines removed.');
 ```
 
-## Build 原文（不足 20 行，以下全部）
-
+## Build 原文末 20 行
 ```text
+├ ○ /apple-icon.png
+├ ○ /cases                   1h      1y
+├ ○ /checklist
+├ ○ /contact
+├ ○ /en                      1h      1y
+├ ○ /en/open-source          1h      1y
+├ ƒ /go/[repo]
+├ ○ /icon.svg
+├ ○ /llms-full.txt
+├ ○ /minibrain
+├ ○ /open-source             1h      1y
+├ ○ /products
+├ ○ /robots.txt
+├ ○ /services
+└ ○ /sitemap.xml
 
-> zax-site@0.1.0 build
-> next build
 
-'next' is not recognized as an internal or external command,
-operable program or batch file.
+○  (Static)   prerendered as static content
+ƒ  (Dynamic)  server-rendered on demand
+
 ```
 
-## 文件差異與未完成事項
-基底沒有 CONSTITUTION.md、SPEC.md。已只讀原工作區兩檔以確認流程；四份文件先於程式建立。SPEC.md 只記本單結果，不複製舊分支全站斷言。任務指定 changes/002 的 artifact 路徑，因此留原處且不宣稱歸檔。九項 TODO 需隊長確認；依賴、build、截圖待主腦接手。PR 應維持 Draft，不合併、不 auto-merge。
-
-## GitHub 回讀
-命令：`gh pr view 11 --repo zaxardery8011-design/zax-site --json url,state,isDraft,baseRefName,headRefName,autoMergeRequest,files,commits`。
-exit 0；PR https://github.com/zaxardery8011-design/zax-site/pull/11，OPEN、isDraft=true、base=master、head=feat/verification-status-labels-20261218、autoMergeRequest=null；六個檔案均在任務範圍。建立與狀態回讀通過；build 與截圖驗收仍未通過。
+## Git 交付
+同分支 feat/verification-status-labels-20261218 更新 Draft PR #11；只提交中文案例頁、SPEC 與本目錄四份。截圖與 log 留 worktree 供取證，不放進網站部署。最終 commit 與遠端回讀見 bus r2 回件。
