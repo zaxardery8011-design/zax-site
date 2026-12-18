@@ -58,3 +58,7 @@ operable program or batch file.
 
 ## 文件差異與未完成事項
 基底沒有 CONSTITUTION.md、SPEC.md。已只讀原工作區兩檔以確認流程；四份文件先於程式建立。SPEC.md 只記本單結果，不複製舊分支全站斷言。任務指定 changes/002 的 artifact 路徑，因此留原處且不宣稱歸檔。九項 TODO 需隊長確認；依賴、build、截圖待主腦接手。PR 應維持 Draft，不合併、不 auto-merge。
+
+## GitHub 回讀
+命令：`gh pr view 11 --repo zaxardery8011-design/zax-site --json url,state,isDraft,baseRefName,headRefName,autoMergeRequest,files,commits`。
+exit 0；PR https://github.com/zaxardery8011-design/zax-site/pull/11，OPEN、isDraft=true、base=master、head=feat/verification-status-labels-20261218、autoMergeRequest=null；六個檔案均在任務範圍。建立與狀態回讀通過；build 與截圖驗收仍未通過。
