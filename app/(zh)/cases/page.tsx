@@ -27,7 +27,14 @@ type SummaryCard = {
   title: string;
 };
 
+type VerificationStatus = {
+  status: "上線中" | "已下線" | "準備中" | "暫停中" | "自用中";
+  verified: string;
+  pending: string;
+};
+
 type RealCase = {
+  verification: VerificationStatus;
   // 沒有可查證的三張卡就不給卡——寧可少一排,也不排三句複述標題的話。
   cards?: SummaryCard[];
   cta?: ReactNode;
@@ -41,6 +48,11 @@ type RealCase = {
 const REAL_CASES: RealCase[] = [
   {
     id: "real-case",
+    verification: {
+      status: "已下線",
+      verified: "頁面記載 5/29 上線、曾在朋友通訊行試用，現已下線。",
+      pending: "已下線，不再驗收",
+    },
     title: "fortune LINE bot，5/29 上線，現已下線。",
     description: (
       <>
@@ -83,18 +95,23 @@ const REAL_CASES: RealCase[] = [
   },
   {
     id: "real-case-linc",
+    verification: {
+      status: "暫停中",
+      verified: "暫停服務，重開時另行公告",
+      pending: "恢復時間未定",
+    },
     title: "LINC。遠端 VM 群監控儀表板",
     description: (
       <>
         幫客戶裝完 VM 之後,下一個真實痛點是「人眼盯不過來幾十台機器」。
-        LINC 把自架 VM 群的畫面集中到一個瀏覽器頁面,
-        拖拉分類、即時看狀態、出狀況時 AI 視覺辨識先一步抓出來。
-        已有登入後才看得到的頁面：lc.zaxtw.com。台數、是否付費、審核要幾天，這頁沒有附公開收據，先不要寫死。
+        LINC 原用來把自架 VM 群的畫面集中到一個瀏覽器頁面,
+        拖拉分類、看狀態，並以 AI 視覺辨識協助發現狀況。
+        入口 lc.zaxtw.com 目前暫停中。台數、是否付費、審核要幾天，這頁沒有附公開收據，先不要寫死。
       </>
     ),
     footer: (
       <p className="text-xs text-[color:var(--fg-2)]">
-        Live (login required) ·{" "}
+        暫停中 ·{" "}
         <a
           href="https://lc.zaxtw.com"
           target="_blank"
@@ -127,22 +144,15 @@ const REAL_CASES: RealCase[] = [
           </>
         ),
       },
-      {
-        accent: "secondary",
-        label: "STATUS",
-        title: "已 production",
-        glow: "secondary",
-        body: (
-          <>
-            對既有 VM 裝機客戶開放,自架機房 + Tailnet 私網 + cloudflared
-            對外 HTTPS,登入後才看得到畫面。
-          </>
-        ),
-      },
     ],
   },
   {
     id: "real-case-member",
+    verification: {
+      status: "上線中",
+      verified: "既有老客戶服務為本頁記載",
+      pending: "下單與金流流程本頁未附驗收紀錄",
+    },
     title: "ZAX 會員網。老客戶圈，穩定供貨",
     description: (
       <>
@@ -189,6 +199,11 @@ const REAL_CASES: RealCase[] = [
   },
   {
     id: "real-case-soplint",
+    verification: {
+      status: "上線中",
+      verified: "2026-12-18 master 的 GitHub Actions CI 三平台通過",
+      pending: "實際使用情境未另外驗收",
+    },
     title: "soplint。AI agent 行為規範 lint 工具",
     description: (
       <>
@@ -214,6 +229,11 @@ const REAL_CASES: RealCase[] = [
   },
   {
     id: "real-case-ai-brain-line",
+    verification: {
+      status: "上線中",
+      verified: "加好友連結 2026-12-18 可開啟",
+      pending: "加好友後的回覆與資料處理流程未重測",
+    },
     title: "LINE 實驗室",
     description: (
       <>
@@ -276,6 +296,18 @@ function soplintCards(meta: RepoMeta | null): SummaryCard[] {
   return cards;
 }
 
+function VerificationStatusLine({ status, verified, pending }: VerificationStatus) {
+  return (
+    <p className="mb-6 text-sm leading-relaxed text-[color:var(--fg-1)]">
+      <strong className="text-[color:var(--fg-0)]">狀態：</strong>{status}
+      {" ／ "}
+      <strong className="text-[color:var(--fg-0)]">已驗：</strong>{verified}
+      {" ／ "}
+      <strong className="text-[color:var(--fg-0)]">還沒驗：</strong>{pending}
+    </p>
+  );
+}
+
 function SummaryCardView({ accent = "primary", body, glow = "none", label, title }: SummaryCard) {
   const labelClass =
     accent === "secondary"
@@ -299,6 +331,7 @@ function RealCaseSection({
   footer,
   id,
   title,
+  verification,
 }: RealCase) {
   return (
     <section id={id} className="px-5 sm:px-6 py-20 max-w-5xl mx-auto w-full">
@@ -310,6 +343,7 @@ function RealCaseSection({
       >
         {description}
       </SectionHeader>
+      <VerificationStatusLine {...verification} />
       {cta}
       {cards && cards.length > 0 && (
         <div
@@ -341,6 +375,16 @@ export default async function Cases() {
         titleClassName="text-3xl sm:text-4xl md:text-5xl font-bold"
       />
 
+      <section aria-labelledby="evidence-boundary" className="px-5 sm:px-6 pt-8 max-w-5xl mx-auto w-full">
+        <h2 id="evidence-boundary" className="text-xl font-semibold mb-3">本頁的證據界線</h2>
+        <p className="text-sm leading-relaxed text-[color:var(--fg-1)]">
+          這裡不放客戶個資與後台截圖。上線只說明部署狀態，每條操作路徑仍要分別驗收。
+          「已驗」會交代目前能對到的頁面記載或公開連結，不代表這次重新操作過。
+          自用工具的「自用中」指只在自家使用、尚未對外提供。
+          頁面更新日期不是重新驗收日期。舊文裡沒有完整量測條件的數字，不作為目前成效的宣傳依據。
+        </p>
+      </section>
+
       {cases.map((caseItem) => (
         <RealCaseSection key={caseItem.id} {...caseItem} />
       ))}
@@ -355,6 +399,12 @@ export default async function Cases() {
           全 Demo Mode (fake data / fake publish),畫面同時當 Meta App Review demo 素材;
           Phase 5 才接真實 Meta Graph API。
         </SectionHeader>
+
+        <VerificationStatusLine
+          status="準備中"
+          verified="頁面記載 Phase 1 使用模擬資料與模擬發文。"
+          pending="Demo 操作與真實 Meta 發文、審核都還沒驗收"
+        />
 
         <Card className="p-6 mb-6">
           <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -415,8 +465,13 @@ export default async function Cases() {
               <span className="text-xs text-[color:var(--fg-2)]">用在我自己的社群經營</span>
             </div>
             <h3 className="text-xl md:text-2xl font-bold mb-5">
-              社群貼文:從「想半天擠不出」到「3 分鐘出草稿」
+              社群貼文:從「想半天擠不出」到「產出草稿」
             </h3>
+            <VerificationStatusLine
+              status="自用中"
+              verified="頁面附工具畫面，並記載自家使用。"
+              pending="對外服務未開放，本頁未附操作驗收紀錄"
+            />
             <div className="grid md:grid-cols-2 gap-4 mb-5">
               <div className="rounded-lg p-4 bg-[color:var(--label)]/10 border border-[color:var(--label)]/20">
                 <div className="text-xs tracking-[0.2em] text-[color:var(--label)] mb-1.5">
@@ -432,7 +487,7 @@ export default async function Cases() {
                   AFTER
                 </div>
                 <p className="text-sm text-[color:var(--fg-1)] leading-relaxed">
-                  丟幾篇舊文進去,3 分鐘出一版「像自己寫的」草稿,順一下就能發。
+                  丟幾篇舊文進去,產出一版「像自己寫的」草稿,順一下就能發。
                 </p>
               </div>
             </div>
@@ -470,8 +525,13 @@ export default async function Cases() {
               <span className="text-xs text-[color:var(--fg-2)]">每天消化十幾支影片</span>
             </div>
             <h3 className="text-xl md:text-2xl font-bold mb-5">
-              一小時的影片 / 長資料,幾分鐘變成重點懶人包
+              影片 / 長資料,整理成重點懶人包
             </h3>
+            <VerificationStatusLine
+              status="自用中"
+              verified="頁面記載自家使用的下載、轉錄與摘要流程。"
+              pending="對外服務未開放，本頁未附操作驗收紀錄"
+            />
             <div className="grid md:grid-cols-2 gap-4 mb-5">
               <div className="rounded-lg p-4 bg-[color:var(--label)]/10 border border-[color:var(--label)]/20">
                 <div className="text-xs tracking-[0.2em] text-[color:var(--label)] mb-1.5">
@@ -486,7 +546,7 @@ export default async function Cases() {
                   AFTER
                 </div>
                 <p className="text-sm text-[color:var(--fg-1)] leading-relaxed">
-                  丟一個連結,幾分鐘拿到一頁繁中重點,不再被「待看清單」追著跑。
+                  丟一個連結,整理出一頁繁中重點,不再被「待看清單」追著跑。
                 </p>
               </div>
             </div>
@@ -519,6 +579,11 @@ export default async function Cases() {
             <h3 className="text-xl md:text-2xl font-bold mb-5">
               交辦的事「有沒有真的做完」,讓系統自己盯
             </h3>
+            <VerificationStatusLine
+              status="自用中"
+              verified="頁面記載自家使用的獨立檢查流程。"
+              pending="對外服務未開放，本頁未附操作驗收紀錄"
+            />
             <div className="grid md:grid-cols-2 gap-4 mb-5">
               <div className="rounded-lg p-4 bg-[color:var(--label)]/10 border border-[color:var(--label)]/20">
                 <div className="text-xs tracking-[0.2em] text-[color:var(--label)] mb-1.5">
