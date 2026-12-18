@@ -27,7 +27,14 @@ type SummaryCard = {
   title: string;
 };
 
+type VerificationStatus = {
+  status: "上線中" | "已下線" | "準備中";
+  verified: string;
+  pending: string;
+};
+
 type RealCase = {
+  verification: VerificationStatus;
   // 沒有可查證的三張卡就不給卡——寧可少一排,也不排三句複述標題的話。
   cards?: SummaryCard[];
   cta?: ReactNode;
@@ -41,6 +48,11 @@ type RealCase = {
 const REAL_CASES: RealCase[] = [
   {
     id: "real-case",
+    verification: {
+      status: "已下線",
+      verified: "頁面記載 5/29 上線、曾在朋友通訊行試用，現已下線。",
+      pending: "TODO(隊長確認)：未附當年操作驗收紀錄，現況未重新驗收。",
+    },
     title: "fortune LINE bot，5/29 上線，現已下線。",
     description: (
       <>
@@ -83,6 +95,11 @@ const REAL_CASES: RealCase[] = [
   },
   {
     id: "real-case-linc",
+    verification: {
+      status: "上線中",
+      verified: "頁面附 lc.zaxtw.com 登入入口。",
+      pending: "TODO(隊長確認)：服務現況、登入後監控與告警路徑未附驗收紀錄。",
+    },
     title: "LINC。遠端 VM 群監控儀表板",
     description: (
       <>
@@ -143,6 +160,11 @@ const REAL_CASES: RealCase[] = [
   },
   {
     id: "real-case-member",
+    verification: {
+      status: "上線中",
+      verified: "頁面記載既有會員服務與下一代系統規劃。",
+      pending: "TODO(隊長確認)：既有服務現況、下單與金流未附驗收紀錄；下一代尚在規劃。",
+    },
     title: "ZAX 會員網。老客戶圈，穩定供貨",
     description: (
       <>
@@ -189,6 +211,11 @@ const REAL_CASES: RealCase[] = [
   },
   {
     id: "real-case-soplint",
+    verification: {
+      status: "上線中",
+      verified: "頁面附公開 repo 與 GitHub Actions 連結。",
+      pending: "TODO(隊長確認)：本次未重跑三平台 CI，未驗實際使用情境；結果請查 Actions。",
+    },
     title: "soplint。AI agent 行為規範 lint 工具",
     description: (
       <>
@@ -214,6 +241,11 @@ const REAL_CASES: RealCase[] = [
   },
   {
     id: "real-case-ai-brain-line",
+    verification: {
+      status: "上線中",
+      verified: "頁面附 LINE 加好友入口。",
+      pending: "TODO(隊長確認)：本次未測加好友、訊息回覆與資料處理路徑。",
+    },
     title: "LINE 實驗室",
     description: (
       <>
@@ -276,6 +308,18 @@ function soplintCards(meta: RepoMeta | null): SummaryCard[] {
   return cards;
 }
 
+function VerificationStatusLine({ status, verified, pending }: VerificationStatus) {
+  return (
+    <p className="mb-6 text-sm leading-relaxed text-[color:var(--fg-1)]">
+      <strong className="text-[color:var(--fg-0)]">狀態：</strong>{status}
+      {" ／ "}
+      <strong className="text-[color:var(--fg-0)]">已驗：</strong>{verified}
+      {" ／ "}
+      <strong className="text-[color:var(--fg-0)]">還沒驗：</strong>{pending}
+    </p>
+  );
+}
+
 function SummaryCardView({ accent = "primary", body, glow = "none", label, title }: SummaryCard) {
   const labelClass =
     accent === "secondary"
@@ -299,6 +343,7 @@ function RealCaseSection({
   footer,
   id,
   title,
+  verification,
 }: RealCase) {
   return (
     <section id={id} className="px-5 sm:px-6 py-20 max-w-5xl mx-auto w-full">
@@ -310,6 +355,7 @@ function RealCaseSection({
       >
         {description}
       </SectionHeader>
+      <VerificationStatusLine {...verification} />
       {cta}
       {cards && cards.length > 0 && (
         <div
@@ -341,6 +387,16 @@ export default async function Cases() {
         titleClassName="text-3xl sm:text-4xl md:text-5xl font-bold"
       />
 
+      <section aria-labelledby="evidence-boundary" className="px-5 sm:px-6 pt-8 max-w-5xl mx-auto w-full">
+        <h2 id="evidence-boundary" className="text-xl font-semibold mb-3">本頁的證據界線</h2>
+        <p className="text-sm leading-relaxed text-[color:var(--fg-1)]">
+          這裡不放客戶個資與後台截圖。上線只說明部署狀態，每條操作路徑仍要分別驗收。
+          「已驗」會交代目前能對到的頁面記載或公開連結，不代表這次重新操作過。
+          自用工具的「準備中」指對外服務尚待確認。拿不準的項目留給隊長確認。
+          頁面更新日期不是重新驗收日期。舊文裡沒有完整量測條件的數字，不作為目前成效的宣傳依據。
+        </p>
+      </section>
+
       {cases.map((caseItem) => (
         <RealCaseSection key={caseItem.id} {...caseItem} />
       ))}
@@ -355,6 +411,12 @@ export default async function Cases() {
           全 Demo Mode (fake data / fake publish),畫面同時當 Meta App Review demo 素材;
           Phase 5 才接真實 Meta Graph API。
         </SectionHeader>
+
+        <VerificationStatusLine
+          status="準備中"
+          verified="頁面記載 Phase 1 使用模擬資料與模擬發文。"
+          pending="TODO(隊長確認)：Demo 操作未附驗收紀錄，真實 Meta 發文與審核尚待驗收。"
+        />
 
         <Card className="p-6 mb-6">
           <div className="flex flex-wrap items-center gap-3 mb-4">
@@ -417,6 +479,11 @@ export default async function Cases() {
             <h3 className="text-xl md:text-2xl font-bold mb-5">
               社群貼文:從「想半天擠不出」到「3 分鐘出草稿」
             </h3>
+            <VerificationStatusLine
+              status="準備中"
+              verified="頁面附工具畫面，並記載自家使用。"
+              pending="TODO(隊長確認)：對外服務尚待確認，未重跑出文流程；「3 分鐘」缺完整量測條件。"
+            />
             <div className="grid md:grid-cols-2 gap-4 mb-5">
               <div className="rounded-lg p-4 bg-[color:var(--label)]/10 border border-[color:var(--label)]/20">
                 <div className="text-xs tracking-[0.2em] text-[color:var(--label)] mb-1.5">
@@ -472,6 +539,11 @@ export default async function Cases() {
             <h3 className="text-xl md:text-2xl font-bold mb-5">
               一小時的影片 / 長資料,幾分鐘變成重點懶人包
             </h3>
+            <VerificationStatusLine
+              status="準備中"
+              verified="頁面記載自家使用的下載、轉錄與摘要流程。"
+              pending="TODO(隊長確認)：對外服務尚待確認，未重跑下載、轉錄與摘要；耗時缺完整量測條件。"
+            />
             <div className="grid md:grid-cols-2 gap-4 mb-5">
               <div className="rounded-lg p-4 bg-[color:var(--label)]/10 border border-[color:var(--label)]/20">
                 <div className="text-xs tracking-[0.2em] text-[color:var(--label)] mb-1.5">
@@ -519,6 +591,11 @@ export default async function Cases() {
             <h3 className="text-xl md:text-2xl font-bold mb-5">
               交辦的事「有沒有真的做完」,讓系統自己盯
             </h3>
+            <VerificationStatusLine
+              status="準備中"
+              verified="頁面記載自家使用的獨立檢查流程。"
+              pending="TODO(隊長確認)：對外服務尚待確認，未附退回重做與漏接攔截的驗收紀錄。"
+            />
             <div className="grid md:grid-cols-2 gap-4 mb-5">
               <div className="rounded-lg p-4 bg-[color:var(--label)]/10 border border-[color:var(--label)]/20">
                 <div className="text-xs tracking-[0.2em] text-[color:var(--label)] mb-1.5">
