@@ -97,7 +97,7 @@ const REAL_CASES: RealCase[] = [
     id: "real-case-linc",
     verification: {
       status: "暫停中",
-      verified: "2026-12-18 實測入口連不上（HTTP 530）",
+      verified: "暫停服務，重開時另行公告",
       pending: "恢復時間未定",
     },
     title: "LINC。遠端 VM 群監控儀表板",
