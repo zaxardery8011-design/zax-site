@@ -13,6 +13,10 @@ import type { NextConfig } from "next";
 // - font-src 'self'：next/font/google 在 build 時自託管字型，不向 Google 取
 // - form-action app.kit.com：電子報表單 POST 到 Kit（NewsletterSignup）
 // 轉 enforce 前再加 upgrade-insecure-requests（Report-Only 會忽略它，只會吵 console）。
+// 2026-12-19 加回報端點 /csp-report（app/csp-report/route.ts）：Report-Only 少了它，違規只印在訪客的 console，
+// 我們一筆都收不到。只掛 report-uri，不掛 report-to：Chrome 看到 report-to 就不送 report-uri，
+// 而本機 headless Chrome 實測帶 report-to（相對、絕對網址都試過）一筆都沒送出，只掛 report-uri 才收得到；
+// Firefox／Safari 本來就只認 report-uri。report-uri 雖標為舊寫法，三家瀏覽器都還支援。
 const cspReportOnly = [
   "default-src 'self'",
   "script-src 'self' 'unsafe-inline' https://gc.zgo.at",
@@ -24,6 +28,7 @@ const cspReportOnly = [
   "base-uri 'self'",
   "form-action 'self' https://app.kit.com",
   "frame-ancestors 'none'",
+  "report-uri /csp-report",
 ].join("; ");
 
 const securityHeaders = [
