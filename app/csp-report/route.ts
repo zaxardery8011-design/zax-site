@@ -88,8 +88,22 @@ export async function POST(request: Request) {
   }
   if (rows.length === 0) return new Response(null, { status: 400 });
 
+  // 2026-12-20：只記本站頁面送來的報告。report-uri 是相對路徑，瀏覽器一定把報告送回頁面自己的網域，
+  // 所以真報告的 page 網域會等於這個請求的網域；對不上（別站頁面、手打、page 空白）就是偽造或無關的，
+  // 照收照回 204（不讓對方知道被丟掉），但不記，免得灌進 log 污染轉 enforce 的判斷資料。
+  // 網域取 Host 標頭，不取 request.url：本機 next start 實測 request.url 的 host 跟瀏覽器打的網址對不上，
+  // 連本站真報告都會被丟掉。這只擋別站頁面和隨手亂丟的請求；自己組 HTTP 請求的人仍能偽造，不是驗證。
+  const host = request.headers.get("host") ?? "";
+  const own = rows.filter((row) => {
+    try {
+      return new URL(row.page).host === host;
+    } catch {
+      return false;
+    }
+  });
+
   const ts = new Date().toISOString();
-  for (const row of rows) {
+  for (const row of own) {
     console.log(JSON.stringify({ evt: "csp_violation", format, ...row, ts }));
   }
   return new Response(null, { status: 204 });
