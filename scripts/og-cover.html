@@ -15,22 +15,31 @@
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 1200px; height: 630px; overflow: hidden; }
   body {
-    /* 與 app/globals.css 的 body 背景同一組值 */
-    background:
-      radial-gradient(1200px 600px at 15% -10%, rgba(180, 143, 255, 0.18), transparent 60%),
-      radial-gradient(900px 500px at 90% 10%, rgba(79, 240, 222, 0.10), transparent 65%),
-      linear-gradient(180deg, #070b18 0%, #0b1730 40%, #11264a 100%);
-    color: #d6e1ee;
+    /* 與 app/globals.css 的 --metal-ink 同值；底圖是首頁首屏那張鋼板 */
+    background: #101715;
+    color: #e8e6e1;
     font-family: "Noto Sans TC", "Microsoft JhengHei", sans-serif;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
     padding: 76px 84px;
+    position: relative;
+  }
+  .plate {
+    position: absolute;
+    z-index: -1;
+    left: 694px;
+    top: 41px;
+    width: 542px;
+    height: 406px;
+    background: url(../public/hero-plate.webp) 0 0 / 542px 406px no-repeat;
+    mask-image: linear-gradient(90deg, transparent, #000 16%), linear-gradient(180deg, transparent, #000 16%);
+    mask-composite: intersect;
   }
   .eyebrow {
     font-size: 26px;
     letter-spacing: 0.18em;
-    color: #4ff0de;
+    color: #a9a7a1;
     font-weight: 500;
   }
   h1 {
@@ -38,30 +47,45 @@
     line-height: 1.28;
     font-weight: 700;
     letter-spacing: 0.01em;
-    color: #ffffff;
+    color: #e8e6e1;
   }
-  h1 .quiet { color: #b48fff; }
+  h1 .quiet {
+    background: linear-gradient(180deg, #e8e6e1 30%, #a9a7a1);
+    background-clip: text;
+    color: transparent;
+  }
   .foot {
     display: flex;
     align-items: flex-end;
     justify-content: space-between;
-    border-top: 1px solid rgba(180, 143, 255, 0.18);
     padding-top: 26px;
+    position: relative;
   }
-  .foot .left { font-size: 27px; color: #98a4b6; line-height: 1.5; }
+  /* 回火帶：同 globals.css 的 --temper-band，貫穿左右 */
+  .foot::before {
+    content: "";
+    position: absolute;
+    left: -84px;
+    right: -84px;
+    top: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #d4a463, #6fbfa5);
+  }
+  .foot .left { font-size: 27px; color: #a9a7a1; line-height: 1.5; }
   /* 網域用拉丁字型直接指名:交給 Noto Sans TC 的可變字重會被合成成假斜體。 */
   .foot .right {
     font-size: 31px;
-    color: #d6e1ee;
+    color: #e8e6e1;
     font-family: "Segoe UI", Arial, sans-serif;
     font-weight: 700;
     font-style: normal;
     letter-spacing: 0.02em;
   }
-  .dot { color: #5a6677; padding: 0 10px; }
+  .dot { color: #8f8d88; padding: 0 10px; }
 </style>
 </head>
 <body>
+  <div class="plate"></div>
   <div class="eyebrow">AI 工作節點 · 開源 · 可查證</div>
 
   <h1>

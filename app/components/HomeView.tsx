@@ -64,34 +64,41 @@ export async function HomeView({ content }: { content: HomeContent }) {
 
   return (
     <main className="flex flex-col w-full overflow-x-hidden">
-      <PageHero
-        animated
-        id="hero"
-        badge={s1Hero.eyebrow}
-        className="pb-24 md:pb-32"
-        title={
-          <>
-            {s1Hero.titleLead}
-            <br />
-            <span className="steel-text">{s1Hero.titleEmphasis}</span>
-          </>
-        }
-        titleClassName="text-3xl sm:text-4xl md:text-6xl font-bold leading-tight mb-6"
-        actions={
-          <>
-            <CTAButton href={s1Hero.primaryCta.href}>{s1Hero.primaryCta.label}</CTAButton>
-            <CTAButton
-              href={s1Hero.secondaryCta.href}
-              target={isExternalHref(s1Hero.secondaryCta.href) ? "_blank" : undefined}
-              variant="ghost"
-            >
-              {s1Hero.secondaryCta.label}
-            </CTAButton>
-          </>
-        }
-      >
-        <p>{s1Hero.subtitle}</p>
-      </PageHero>
+      {/* 首屏鋼板圖：純裝飾（alt 空），版位與收邊在 globals.css 的 .hero-plate */}
+      <div className="hero-plate">
+        <picture aria-hidden="true">
+          <source media="(min-width: 768px)" srcSet="/hero-plate.webp" />
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/hero-plate-mobile.webp" alt="" fetchPriority="high" />
+        </picture>
+        <PageHero
+          id="hero"
+          badge={s1Hero.eyebrow}
+          className="pb-24 md:pb-32"
+          title={
+            <>
+              {s1Hero.titleLead}
+              <br />
+              <span className="steel-text">{s1Hero.titleEmphasis}</span>
+            </>
+          }
+          titleClassName="text-3xl sm:text-4xl md:text-6xl font-bold leading-tight mb-6"
+          actions={
+            <>
+              <CTAButton href={s1Hero.primaryCta.href}>{s1Hero.primaryCta.label}</CTAButton>
+              <CTAButton
+                href={s1Hero.secondaryCta.href}
+                target={isExternalHref(s1Hero.secondaryCta.href) ? "_blank" : undefined}
+                variant="ghost"
+              >
+                {s1Hero.secondaryCta.label}
+              </CTAButton>
+            </>
+          }
+        >
+          <p>{s1Hero.subtitle}</p>
+        </PageHero>
+      </div>
 
       {/* 北極星：方向句，不取代 hero 的能力句；沒填不渲染 */}
       {northStar ? (

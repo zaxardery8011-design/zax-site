@@ -215,6 +215,90 @@ html, body {
   }
 }
 
+/* 首頁首屏的鋼板圖（只有 HomeView 用；上面的 hero-ambient 格線與斜光目前沒有頁面在用）。
+   圖的暗部已抬到 --metal-ink，四邊再用遮罩收進頁面底色，寬螢幕不露硬邊。
+   --s 圖的縮放、--x 鋼板左緣離版心中線多遠、--y 上緣位移。 */
+.hero-plate {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+.hero-plate img {
+  position: absolute;
+  z-index: -1;
+  max-width: none;
+  pointer-events: none;
+  mask-composite: intersect;
+}
+
+/* 手機：鋼板放在導覽列與小標之間，小標以下往下推 80px（pt-24 → 176px） */
+@media (max-width: 767px) {
+  .hero-plate > section {
+    padding-top: 176px;
+  }
+  .hero-plate img {
+    top: 0;
+    right: 0;
+    width: min(100%, 420px);
+    mask-image:
+      linear-gradient(180deg, #000 66%, transparent 96%),
+      linear-gradient(90deg, transparent, #000 14%);
+  }
+}
+
+/* 平板與放不下的英文標題：鋼板縮小上移到右上角，標題開始前收掉 */
+@media (min-width: 768px) {
+  .hero-plate img {
+    --s: 0.3;
+    top: var(--y, -92px);
+    right: 0;
+    width: calc(1440px * var(--s));
+    height: calc(1080px * var(--s));
+    mask-image:
+      linear-gradient(180deg, #000 calc(140px - var(--y, -92px)), transparent calc(172px - var(--y, -92px))),
+      linear-gradient(90deg, transparent, #000 16%, #000 90%, transparent);
+  }
+}
+
+/* 標題右邊放得下時：鋼板跟著版心走 */
+@media (min-width: 1024px) {
+  .hero-plate img:lang(en) { --s: 0.34; --y: -107px; }
+  .hero-plate img:lang(zh) {
+    --s: 0.4;
+    --x: 58px;
+    --y: -72px;
+    right: auto;
+    left: calc(50% + var(--x) - 258px * var(--s));
+    mask-image:
+      linear-gradient(180deg, #000 88%, transparent),
+      linear-gradient(90deg, transparent, #000 16%, #000 90%, transparent);
+  }
+}
+@media (min-width: 1280px) {
+  .hero-plate img:lang(zh) { --s: 0.42; --x: 168px; --y: -62px; }
+}
+@media (min-width: 1440px) {
+  .hero-plate img:lang(zh) { --s: 0.46; --x: 192px; --y: -86px; }
+}
+@media (min-width: 1680px) {
+  .hero-plate img:lang(zh) { --s: 0.48; --x: 300px; --y: -45px; }
+  .hero-plate img:lang(en) {
+    --s: 0.34;
+    --x: 462px;
+    --y: 20px;
+    right: auto;
+    left: calc(50% + var(--x) - 258px * var(--s));
+    mask-image:
+      linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent),
+      linear-gradient(90deg, transparent, #000 16%, #000 90%, transparent);
+  }
+}
+@media (min-width: 1900px) {
+  .hero-plate img:lang(zh) { --s: 0.58; --x: 300px; --y: -82px; }
+  .hero-plate img:lang(en) { --s: 0.44; --x: 465px; --y: -20px; }
+}
+
 /* 標題強調：鋼面亮部到暗部的中性漸層 */
 .steel-text {
   background: linear-gradient(180deg, var(--metal-face) 30%, var(--metal-face-dim));
