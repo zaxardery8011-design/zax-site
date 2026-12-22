@@ -44,6 +44,8 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // 2026-12-23：Vercel 沿用打包快取，CSS 改了線上仍是舊樣式檔（3f6ccb3），所以每次重新打包。
+  experimental: { turbopackFileSystemCacheForBuild: false },
   async redirects() {
     return [
       { source: "/tw", destination: "/products", permanent: true },
