@@ -247,7 +247,7 @@ html, body {
   }
 }
 
-/* 平板與放不下的英文標題：鋼板縮小上移到右上角，標題開始前收掉 */
+/* 平板：鋼板縮小上移到右上角，標題開始前收掉（英文另見下方） */
 @media (min-width: 768px) {
   .hero-plate img {
     --s: 0.3;
@@ -263,7 +263,6 @@ html, body {
 
 /* 標題右邊放得下時：鋼板跟著版心走 */
 @media (min-width: 1024px) {
-  .hero-plate img:lang(en) { --s: 0.34; --y: -107px; }
   .hero-plate img:lang(zh) {
     --s: 0.4;
     --x: 58px;
@@ -280,6 +279,36 @@ html, body {
 }
 @media (min-width: 1440px) {
   .hero-plate img:lang(zh) { --s: 0.46; --x: 192px; --y: -86px; }
+}
+/* 英文標題一行太長：限寬換成三行，整塊鋼板放標題右邊；1680 以上標題回到兩行 */
+@media (min-width: 768px) and (max-width: 1679px) {
+  .hero-plate h1:lang(en) { max-width: 10.5em; }
+  .hero-plate img:lang(en) {
+    --s: 0.21;
+    --y: 94px;
+    right: -14px;
+    mask-image:
+      linear-gradient(180deg, transparent, #000 12%, #000 88%, transparent),
+      linear-gradient(90deg, transparent, #000 16%, #000 90%, transparent);
+  }
+}
+@media (min-width: 900px) {
+  .hero-plate img:lang(en) { --s: 0.31; --y: 6px; }
+}
+@media (min-width: 1024px) {
+  .hero-plate img:lang(en) {
+    --s: 0.34;
+    --x: 132px;
+    --y: 62px;
+    right: auto;
+    left: calc(50% + var(--x) - 258px * var(--s));
+  }
+}
+@media (min-width: 1280px) {
+  .hero-plate img:lang(en) { --s: 0.42; --x: 168px; --y: -16px; }
+}
+@media (min-width: 1440px) {
+  .hero-plate img:lang(en) { --s: 0.46; --x: 170px; --y: -55px; }
 }
 @media (min-width: 1680px) {
   .hero-plate img:lang(zh) { --s: 0.48; --x: 300px; --y: -45px; }
