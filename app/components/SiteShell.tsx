@@ -2,6 +2,7 @@ import Link from "next/link";
 import Script from "next/script";
 import type { ReactNode } from "react";
 import type { LayoutContent, Locale, SocialKind } from "@/content/schema";
+import { contentRoute } from "@/app/lib/content-route";
 import { enReady } from "@/app/lib/en-ready";
 import { LangSwitch } from "./LangSwitch";
 import { NavLink } from "./NavLink";
@@ -171,7 +172,7 @@ export function SiteShell({
       <header className="sticky top-0 z-20 w-full">
         <nav className="w-full px-5 sm:px-6 py-2 flex items-center gap-4 sm:gap-6 plate-ink border-b border-[color:var(--border)]">
           <Link
-            href={content.homeHref}
+            href={contentRoute(content.homeHref)}
             className="inline-flex min-h-11 min-w-11 items-center font-bold tracking-widest text-lg steel-text"
           >
             {content.brand}
@@ -180,7 +181,7 @@ export function SiteShell({
             {content.nav.map((link) => (
               <NavLink
                 key={link.href}
-                href={link.href}
+                href={contentRoute(link.href)}
                 className={`inline-flex min-h-11 min-w-11 items-center justify-center hover:text-[color:var(--link)] ${navCurrentClass}`}
               >
                 {link.label}
@@ -192,7 +193,7 @@ export function SiteShell({
             <LangSwitch current={locale} bilingualPaths={EN_READY_PATHS} {...content.langSwitch} />
           )}
           <Link
-            href={content.headerCta.href}
+            href={contentRoute(content.headerCta.href)}
             className="inline-flex min-h-11 items-center text-xs px-3 rounded-md btn-ghost transition whitespace-nowrap"
           >
             {content.headerCta.label}
@@ -216,7 +217,7 @@ export function SiteShell({
           {content.nav.map((link) => (
             <NavLink
               key={link.href}
-              href={link.href}
+              href={contentRoute(link.href)}
               className={`inline-flex min-h-11 items-center px-2.5 rounded-md btn-ghost transition whitespace-nowrap ${navCurrentClass}`}
             >
               {link.label}
@@ -247,7 +248,7 @@ export function SiteShell({
                 return (
                   <Link
                     key={s.href}
-                    href={s.href}
+                    href={contentRoute(s.href)}
                     aria-label={s.label}
                     title={s.label}
                     className={socialClass}

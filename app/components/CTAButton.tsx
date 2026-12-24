@@ -1,3 +1,4 @@
+import type { Route } from "next";
 import Link from "next/link";
 import type { AnchorHTMLAttributes, ReactNode } from "react";
 
@@ -6,7 +7,8 @@ type CTAButtonVariant = "primary" | "ghost";
 type CTAButtonProps = {
   children: ReactNode;
   className?: string;
-  href: string;
+  // Route 也收 https:／mailto:／tel: 開頭的外部網址（typedRoutes 的 WithProtocol），站內路徑打錯才會擋。
+  href: Route;
   variant?: CTAButtonVariant;
 } & Omit<AnchorHTMLAttributes<HTMLAnchorElement>, "children" | "className" | "href">;
 

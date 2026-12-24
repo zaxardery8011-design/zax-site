@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { OpenSourceContent } from "@/content/schema";
+import { contentRoute } from "@/app/lib/content-route";
 import { fetchRepoMetas } from "@/app/lib/github";
 import { goHref } from "@/app/lib/go";
 import { prefixGap } from "@/app/lib/prefixGap";
@@ -130,7 +131,7 @@ export async function OpenSourceView({ content }: { content: OpenSourceContent }
                 </p>
 
                 {repo.kind === "internal" ? (
-                  <Link href={repo.url} className={repoLinkClass} aria-describedby={nameId}>
+                  <Link href={contentRoute(repo.url)} className={repoLinkClass} aria-describedby={nameId}>
                     {labels.internalLink}
                   </Link>
                 ) : (
@@ -175,7 +176,7 @@ export async function OpenSourceView({ content }: { content: OpenSourceContent }
           {content.casesCard ? (
             <Card
               as={Link}
-              href={content.casesCard.href}
+              href={contentRoute(content.casesCard.href)}
               className="p-6 sm:p-8 flex flex-col h-full"
             >
               <div className="text-xs tracking-[0.3em] text-[color:var(--label)] mb-3">
@@ -194,7 +195,7 @@ export async function OpenSourceView({ content }: { content: OpenSourceContent }
                 so the extension never reaches it. Same pattern as the cases footer links. whitespace-nowrap keeps the
                 link one fragment: at 375px it used to wrap, and an inline ::before split over two lines has no width. */}
             <Link
-              href={content.contactLine.link.href}
+              href={contentRoute(content.contactLine.link.href)}
               className="relative whitespace-nowrap text-[color:var(--link)] hover:underline before:absolute before:inset-x-0 before:-inset-y-[13px] before:content-['']"
             >
               {content.contactLine.link.label}

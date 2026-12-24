@@ -53,6 +53,9 @@ const securityHeaders = [
 
 const nextConfig: NextConfig = {
   poweredByHeader: false,
+  // 2026-12-24：站內 <Link href> 改成 build 時型別檢查，打錯路徑或刪掉頁面忘了改連結，next build 直接失敗，
+  // 不會等上線變 404。只影響型別檢查，不改產出。動態字串要包 Route（import type { Route } from "next"）。
+  typedRoutes: true,
   // 兩個 root layout（app/(zh)、app/en）沒有共用的頂層 layout，對不上任何路由的網址
   // 只能拿到 Next 內建的白底 404；開這個旗標後改由 app/global-not-found.tsx 接。
   experimental: {

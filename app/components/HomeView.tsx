@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { HomeContent } from "@/content/schema";
+import { contentRoute } from "@/app/lib/content-route";
 import { fetchRepoMetas } from "@/app/lib/github";
 import { prefixGap } from "@/app/lib/prefixGap";
 import { Card } from "./Card";
@@ -39,7 +40,7 @@ export async function HomeView({ content }: { content: HomeContent }) {
 
   const s5Cta = (
     <CTAButton
-      href={s5Try.cta.href}
+      href={contentRoute(s5Try.cta.href)}
       target={isExternalHref(s5Try.cta.href) ? "_blank" : undefined}
       className="w-full text-center sm:w-fit"
     >
@@ -51,7 +52,7 @@ export async function HomeView({ content }: { content: HomeContent }) {
     <div className="flex flex-col gap-3 sm:w-fit">
       {s5Cta}
       <CTAButton
-        href={s5Try.secondaryCta.href}
+        href={contentRoute(s5Try.secondaryCta.href)}
         variant="ghost"
         className="w-full text-center sm:w-fit"
       >
@@ -79,9 +80,9 @@ export async function HomeView({ content }: { content: HomeContent }) {
         titleClassName="text-3xl sm:text-4xl md:text-6xl font-bold leading-tight mb-6"
         actions={
           <>
-            <CTAButton href={s1Hero.primaryCta.href}>{s1Hero.primaryCta.label}</CTAButton>
+            <CTAButton href={contentRoute(s1Hero.primaryCta.href)}>{s1Hero.primaryCta.label}</CTAButton>
             <CTAButton
-              href={s1Hero.secondaryCta.href}
+              href={contentRoute(s1Hero.secondaryCta.href)}
               target={isExternalHref(s1Hero.secondaryCta.href) ? "_blank" : undefined}
               variant="ghost"
             >
@@ -122,7 +123,7 @@ export async function HomeView({ content }: { content: HomeContent }) {
               ))}
             </div>
             <CTAButton
-              href={starter.cta.href}
+              href={contentRoute(starter.cta.href)}
               target={isExternalHref(starter.cta.href) ? "_blank" : undefined}
               variant="ghost"
               className="w-full text-center sm:w-fit shrink-0"
@@ -343,7 +344,7 @@ export async function HomeView({ content }: { content: HomeContent }) {
                   </a>
                 </p>
                 <CardLink
-                  href={item.href}
+                  href={contentRoute(item.href)}
                   target={isExternal ? "_blank" : undefined}
                   rel={isExternal ? "noopener" : undefined}
                   className="mt-auto pt-6 text-sm font-semibold text-[color:var(--link)] after:absolute after:inset-0 after:rounded-xl"
@@ -364,9 +365,9 @@ export async function HomeView({ content }: { content: HomeContent }) {
 
         <div className={`${s4OpenSource.casesNote ? "mt-6" : "mt-8"} flex flex-wrap gap-3`}>
           {s4OpenSource.casesCta ? (
-            <CTAButton href={s4OpenSource.casesCta.href}>{s4OpenSource.casesCta.label}</CTAButton>
+            <CTAButton href={contentRoute(s4OpenSource.casesCta.href)}>{s4OpenSource.casesCta.label}</CTAButton>
           ) : null}
-          <CTAButton href={s4OpenSource.allCta.href} variant="ghost">
+          <CTAButton href={contentRoute(s4OpenSource.allCta.href)} variant="ghost">
             {s4OpenSource.allCta.label}
           </CTAButton>
         </div>
@@ -413,7 +414,7 @@ export async function HomeView({ content }: { content: HomeContent }) {
           className="px-5 sm:px-6 py-16 md:py-20 max-w-5xl mx-auto w-full"
         >
           <SectionHeader title={s6Collab.title}>{s6Collab.body}</SectionHeader>
-          <CTAButton href={s6Collab.cta.href}>{s6Collab.cta.label}</CTAButton>
+          <CTAButton href={contentRoute(s6Collab.cta.href)}>{s6Collab.cta.label}</CTAButton>
         </section>
       ) : null}
     </main>
