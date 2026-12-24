@@ -35,9 +35,9 @@ const exits = [
 ] as const;
 
 export const metadata = pageMetadata({
-  title: "關於 ZAX | 白天焊金屬,晚上焊系統",
+  title: "關於 ZAX｜負責人韓瑞晏",
   description:
-    "ZAX 是一個焊工的工作站。本業是精密氬焊(TIG / ASME 等級)。後來把同一套驗收寫進本機任務引擎。人決定派什麼。AI 做事。做完留檔。",
+    "ZAX 的負責人是韓瑞晏，登記的行號是臻安鑫實業社。人到現場，把一件事做成每天用得到的系統，過程和結果都留下來查得到。",
   path: "/about",
 });
 
@@ -52,16 +52,16 @@ export default function About() {
         <SectionHeader
           accent="secondary"
           badge="ABOUT"
-          title="白天焊金屬，晚上焊系統。"
+          title="一步一步做到現在"
           titleClassName="mb-6"
         />
         <div className="grid md:grid-cols-2 gap-6 text-[color:var(--fg-1)] leading-relaxed">
           <Card className="p-6">
             <p className="mb-3">
-              ZAX 不是一間科技公司,是一個焊工的工作站。本業是精密氬焊(TIG / ASME 等級),焊的是不能漏、要扛壓力的管路。這行要通過檢驗。
+              ZAX 的負責人是韓瑞晏，登記的行號是臻安鑫實業社。平常管工廠現場，主導 ASME 壓力容器的案子，從看圖、備料到交貨都要顧。
             </p>
             <p>
-              後來開始寫 AI,發現寫系統跟焊接是同一回事:跑得起來、扛得住、修得動,才算數。後來把同一套驗收寫進本機任務引擎。人決定派什麼。AI 做事。做完留檔。一個人,做給自己用,順手給朋友用。
+              後來開始用 AI 做事。做久了發現，難的不是叫它動手，是隔天還查得到它做了什麼、做對沒有。所以每件事的過程和結果都留下來，一邊用一邊改，能公開的就放上開源。
             </p>
           </Card>
           <Card className="p-6">
@@ -80,7 +80,7 @@ export default function About() {
             FDE · AI 落地工程師
           </div>
           <p>
-            最近這個角色有了名字:Forward Deployed Engineer(FDE,中文叫 AI 落地工程師)。人到現場，把一件事做成每天用得到的系統。我做的就是這個。差別是,我還帶著焊接的驗收標準:做不出來、修不動,我不會擺上來給你看。
+            這個角色現在有個名字，叫 AI 落地工程師：人到現場，把一件事做成每天用得到的系統。
           </p>
         </Card>
 
