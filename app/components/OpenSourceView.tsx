@@ -1,13 +1,20 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import type { OpenSourceContent } from "@/content/schema";
+import { contentRoute } from "@/app/lib/content-route";
 import { fetchRepoMetas } from "@/app/lib/github";
+import { goHref } from "@/app/lib/go";
 import { prefixGap } from "@/app/lib/prefixGap";
 import { Card } from "./Card";
 import { PageHero } from "./PageHero";
 import { SectionHeader } from "./SectionHeader";
 
 // 開源頁版面（中英共用）。字全部從 OpenSourceContent 來。
+
+// repo 卡的主要動作（GitHub →／看本機任務引擎 →）：原本只有一行字高 20px（1125 實量），拉到 44px 觸控高。
+// 多出的 24px 上下各 12px：上面由佐證段 mb-4→mb-1 讓出，下面由 -mb-3 吃進卡片內距，字的位置和卡片高度都不變。
+const repoLinkClass =
+  "mt-auto -mb-3 flex min-h-11 items-center text-sm text-[color:var(--link)]";
 
 function Badge({
   children,
@@ -36,7 +43,7 @@ export async function OpenSourceView({ content }: { content: OpenSourceContent }
     : `${repos.length} public projects`;
 
   return (
-    <main className="flex flex-col w-full overflow-x-hidden">
+    <main id="main" className="flex flex-col w-full overflow-x-hidden">
       <PageHero
         badge={hero.badge}
         title={
@@ -62,9 +69,12 @@ export async function OpenSourceView({ content }: { content: OpenSourceContent }
         >
           {projectCount}
         </SectionHeader>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
           {repos.map((repo, i) => {
             const meta = metas[i];
+            // 14 張卡的主要連結字都一樣（GitHub →），報讀器連結清單分不出是哪個 repo（1126）。
+            // 用 aria-describedby 指回卡片 h3，報讀器會念「GitHub →，<repo 名>」；不動文案、不動外觀。
+            const nameId = `repo-name-${repo.repo.replace(/[^A-Za-z0-9_-]/g, "-")}`;
             return (
               <Card
                 key={repo.repo}
@@ -75,7 +85,7 @@ export async function OpenSourceView({ content }: { content: OpenSourceContent }
                   {repo.kind === "internal" ? <Badge>{labels.featured}</Badge> : null}
                   {meta ? <Badge>★ {meta.stars}</Badge> : null}
                 </div>
-                <h3 className="text-xl font-bold mb-2 text-[color:var(--fg-0)]">
+                <h3 id={nameId} className="text-xl font-bold mb-2 text-[color:var(--fg-0)]">
                   {repo.name}
                 </h3>
                 <div className="mb-3">
@@ -107,29 +117,36 @@ export async function OpenSourceView({ content }: { content: OpenSourceContent }
                   ) : null}
                 </div>
 
-                <p className="text-xs text-[color:var(--fg-1)] mb-4">
+                {/* 佐證連結原本點擊區只有一行字高 16px（1202 實量，14 張卡全是）。
+                    行內元素的上下 padding 不改行高、不推版面，但算點擊區：上面借快速開始區塊的 mb-4（16px）拿 14px，
+                    下面只拿 4px（mb-1），再多就會蓋到下方主要連結的 44px 區、搶走它的點擊。合計 34px，過 WCAG 2.5.8 的 24px。
+                    1205：34px 還差 10px 才到 44。往上借會蓋到可橫向捲動的 pre，往下借會蓋到主要連結，
+                    所以改成把段落下距 mb-1 加到 mb-[14px]，連結下 padding 同步 14px：14＋16＋14＝44，不跟任何東西重疊。
+                    代價是每張卡高 10px（只在版面多 10px 空白，文字不動）。 */}
+                <p className="text-xs text-[color:var(--fg-1)] mb-[14px]">
                   {labels.evidence}
                   {prefixGap(labels.evidence)}
                   <a
                     href={repo.evidence.href}
                     target={repo.evidence.href.startsWith("https://") ? "_blank" : undefined}
-                    rel={repo.evidence.href.startsWith("https://") ? "noopener noreferrer" : undefined}
-                    className="underline underline-offset-2 text-[color:var(--link)]"
+                    rel={repo.evidence.href.startsWith("https://") ? "noopener" : undefined}
+                    className="pt-[14px] pb-[14px] underline underline-offset-2 text-[color:var(--link)]"
                   >
                     {repo.evidence.label}
                   </a>
                 </p>
 
                 {repo.kind === "internal" ? (
-                  <Link href={repo.url} className="mt-auto text-sm text-[color:var(--link)]">
+                  <Link href={contentRoute(repo.url)} className={repoLinkClass} aria-describedby={nameId}>
                     {labels.internalLink}
                   </Link>
                 ) : (
                   <a
-                    href={repo.url}
+                    href={goHref(repo.url, "open-source")}
                     target="_blank"
-                    rel="noopener noreferrer"
-                    className="mt-auto text-sm text-[color:var(--link)]"
+                    rel="noopener"
+                    className={repoLinkClass}
+                    aria-describedby={nameId}
                   >
                     {labels.externalLink}
                   </a>
@@ -151,7 +168,7 @@ export async function OpenSourceView({ content }: { content: OpenSourceContent }
             as="a"
             href={allRepos.href}
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener"
             className="p-6 sm:p-8 flex flex-col h-full"
             glow="primary"
           >
@@ -165,7 +182,7 @@ export async function OpenSourceView({ content }: { content: OpenSourceContent }
           {content.casesCard ? (
             <Card
               as={Link}
-              href={content.casesCard.href}
+              href={contentRoute(content.casesCard.href)}
               className="p-6 sm:p-8 flex flex-col h-full"
             >
               <div className="text-xs tracking-[0.3em] text-[color:var(--label)] mb-3">
@@ -180,9 +197,12 @@ export async function OpenSourceView({ content }: { content: OpenSourceContent }
         {content.contactLine ? (
           <p className="mt-6 text-sm text-[color:var(--fg-1)] leading-relaxed">
             {content.contactLine.lead}
+            {/* 18px line box + 13px ::before above/below = 44px hit area; the card grid sits 24px above (mt-6),
+                so the extension never reaches it. Same pattern as the cases footer links. whitespace-nowrap keeps the
+                link one fragment: at 375px it used to wrap, and an inline ::before split over two lines has no width. */}
             <Link
-              href={content.contactLine.link.href}
-              className="text-[color:var(--link)] hover:underline"
+              href={contentRoute(content.contactLine.link.href)}
+              className="relative whitespace-nowrap text-[color:var(--link)] hover:underline before:absolute before:inset-x-0 before:-inset-y-[13px] before:content-['']"
             >
               {content.contactLine.link.label}
             </Link>

@@ -2,8 +2,10 @@ import Link from "next/link";
 import Script from "next/script";
 import type { ReactNode } from "react";
 import type { LayoutContent, Locale, SocialKind } from "@/content/schema";
+import { contentRoute } from "@/app/lib/content-route";
 import { enReady } from "@/app/lib/en-ready";
 import { LangSwitch } from "./LangSwitch";
+import { NavLink } from "./NavLink";
 
 // 兩個 root layout（app/(zh)、app/en）共用的外殼：導覽、頁尾、GoatCounter。
 // 字全部從 content/<locale>/layout.ts 來，這支只管版面。
@@ -88,8 +90,23 @@ const EN_READY_PATHS = [
   ...(enReady.openSource ? ["/open-source"] : []),
 ];
 
+// 跳到主要內容（WCAG 2.4.1）：鍵盤使用者不用每頁先 Tab 過整排導覽。
+// 目標是每頁 <main id="main">；捲動位置由 globals.css 的 scroll-padding-top 讓開 sticky header。
+// 字先放這裡：content/** 的 LayoutContent 沒有這個欄位，要搬進 content 由 A 決定。
+const skipLinkLabel: Record<Locale, string> = {
+  "zh-Hant": "跳到主要內容",
+  en: "Skip to main content",
+};
+
+// 目前頁：顏色加底線，不只靠顏色分辨（WCAG 1.4.1）。
+// 顏色要加 !：手機那排的 .btn-ghost 寫在 globals.css 沒進 layer，會蓋過 utilities。
+const navCurrentClass =
+  "aria-[current=page]:text-[color:var(--link)]! aria-[current=page]:underline aria-[current=page]:underline-offset-4";
+
+// 頁尾社群鈕只有圖示、每頁 6 顆（LINE、寄信、聯絡頁都從這裡進）。
+// 原本 h-9 w-9（36px），跟導覽同標準拉到 44px（1121 實量 11 頁 × 3 寬，每格 6 顆全部 36×36）。
 const socialClass =
-  "inline-flex h-9 w-9 items-center justify-center rounded-md btn-ghost transition";
+  "inline-flex h-11 w-11 items-center justify-center rounded-md btn-ghost transition";
 
 export function SiteShell({
   children,
@@ -139,25 +156,36 @@ export function SiteShell({
           `}
       </Script>
 
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-50 focus:inline-flex focus:min-h-11 focus:items-center focus:px-4 focus:rounded-md btn-primary text-sm"
+      >
+        {skipLinkLabel[locale]}
+      </a>
+
       {/* ── Top Nav ──
-          觸控目標：導覽每一格 min-h-11（44px）。響應式基線量到舊版膠囊約 30px 高，是每頁 <44px 目標數的主因。 */}
+          觸控目標：導覽每一格 min-h-11（44px）。響應式基線量到舊版膠囊約 30px 高，是每頁 <44px 目標數的主因。
+          11-23：再補 min-w-11。高度早就 44，但兩字項（開源／聯絡）只有 22～28px 寬、品牌字 41px 寬，
+          33 格每格都有 1～4 顆因寬度不到 44 被算進 small44；兩字項置中，間距看起來仍跟 gap-5 接近。
+          11-24：這排改成 lg（1024）才出現。768～820 寬塞不下（中文八項、英文七項），中文有 5 項、英文有 3 項加語言鈕斷成兩行（實量），
+          lg 以下改走下面那排，sm 起一行放得下。CTA 維持 nowrap。 */}
       <header className="sticky top-0 z-20 w-full">
         <nav className="w-full px-5 sm:px-6 py-2 flex items-center gap-4 sm:gap-6 plate-ink border-b border-[color:var(--border)]">
           <Link
-            href={content.homeHref}
-            className="inline-flex min-h-11 items-center font-bold tracking-widest text-lg steel-text"
+            href={contentRoute(content.homeHref)}
+            className="inline-flex min-h-11 min-w-11 items-center font-bold tracking-widest text-lg steel-text"
           >
             {content.brand}
           </Link>
-          <div className="hidden md:flex gap-5 text-sm text-[color:var(--fg-1)] ml-4">
+          <div className="hidden lg:flex gap-5 text-sm text-[color:var(--fg-1)] ml-4">
             {content.nav.map((link) => (
-              <Link
+              <NavLink
                 key={link.href}
-                href={link.href}
-                className="inline-flex min-h-11 items-center hover:text-[color:var(--link)]"
+                href={contentRoute(link.href)}
+                className={`inline-flex min-h-11 min-w-11 items-center justify-center hover:text-[color:var(--link)] ${navCurrentClass}`}
               >
                 {link.label}
-              </Link>
+              </NavLink>
             ))}
           </div>
           <div className="grow" />
@@ -165,15 +193,15 @@ export function SiteShell({
             <LangSwitch current={locale} bilingualPaths={EN_READY_PATHS} {...content.langSwitch} />
           )}
           <Link
-            href={content.headerCta.href}
-            className="inline-flex min-h-11 items-center text-xs px-3 rounded-md btn-ghost transition"
+            href={contentRoute(content.headerCta.href)}
+            className="inline-flex min-h-11 items-center text-xs px-3 rounded-md btn-ghost transition whitespace-nowrap"
           >
             {content.headerCta.label}
           </Link>
         </nav>
       </header>
 
-      {/* 手機那排。上面那排在 md 以下整個 hidden,沒有漢堡選單,
+      {/* 手機與平板那排。上面那排在 lg 以下整個 hidden,沒有漢堡選單,
           等於窄螢幕只到得了首頁跟 /contact。這排補上。
           原本用橫向捲動,但捲軸是藏起來的:375px 下這排內容寬 535px、
           可視只有 373px,「關於 ZAX」跟「聯絡」被切在右邊界外,
@@ -183,17 +211,17 @@ export function SiteShell({
           現在捲下去只留上面那排品牌＋CTA,這排跟內容一起捲走。 */}
       <nav
         aria-label={content.mobileNavLabel}
-        className="md:hidden w-full plate-ink border-b border-[color:var(--border)]"
+        className="lg:hidden w-full plate-ink border-b border-[color:var(--border)]"
       >
         <div className="flex flex-wrap gap-x-1.5 px-5 py-1 text-xs text-[color:var(--fg-1)]">
           {content.nav.map((link) => (
-            <Link
+            <NavLink
               key={link.href}
-              href={link.href}
-              className="inline-flex min-h-11 items-center px-2.5 rounded-md btn-ghost transition whitespace-nowrap"
+              href={contentRoute(link.href)}
+              className={`inline-flex min-h-11 items-center px-2.5 rounded-md btn-ghost transition whitespace-nowrap ${navCurrentClass}`}
             >
               {link.label}
-            </Link>
+            </NavLink>
           ))}
         </div>
       </nav>
@@ -220,7 +248,7 @@ export function SiteShell({
                 return (
                   <Link
                     key={s.href}
-                    href={s.href}
+                    href={contentRoute(s.href)}
                     aria-label={s.label}
                     title={s.label}
                     className={socialClass}
@@ -235,7 +263,7 @@ export function SiteShell({
                   key={s.href}
                   href={s.href}
                   target={external ? "_blank" : undefined}
-                  rel={external ? "noopener noreferrer" : undefined}
+                  rel={external ? "noopener" : undefined}
                   aria-label={s.label}
                   title={s.label}
                   className={socialClass}

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { HomeContent } from "@/content/schema";
+import { contentRoute } from "@/app/lib/content-route";
 import { fetchRepoMetas } from "@/app/lib/github";
 import { prefixGap } from "@/app/lib/prefixGap";
 import { Card } from "./Card";
@@ -39,7 +40,7 @@ export async function HomeView({ content }: { content: HomeContent }) {
 
   const s5Cta = (
     <CTAButton
-      href={s5Try.cta.href}
+      href={contentRoute(s5Try.cta.href)}
       target={isExternalHref(s5Try.cta.href) ? "_blank" : undefined}
       className="w-full text-center sm:w-fit"
     >
@@ -51,7 +52,7 @@ export async function HomeView({ content }: { content: HomeContent }) {
     <div className="flex flex-col gap-3 sm:w-fit">
       {s5Cta}
       <CTAButton
-        href={s5Try.secondaryCta.href}
+        href={contentRoute(s5Try.secondaryCta.href)}
         variant="ghost"
         className="w-full text-center sm:w-fit"
       >
@@ -63,7 +64,7 @@ export async function HomeView({ content }: { content: HomeContent }) {
   );
 
   return (
-    <main className="flex flex-col w-full overflow-x-hidden">
+    <main id="main" className="flex flex-col w-full overflow-x-hidden">
       {/* 首屏鋼板圖：純裝飾（alt 空），版位與收邊在 globals.css 的 .hero-plate */}
       <div className="hero-plate">
         <picture aria-hidden="true">
@@ -85,9 +86,9 @@ export async function HomeView({ content }: { content: HomeContent }) {
           titleClassName="text-3xl sm:text-4xl md:text-6xl font-bold leading-tight mb-6"
           actions={
             <>
-              <CTAButton href={s1Hero.primaryCta.href}>{s1Hero.primaryCta.label}</CTAButton>
+              <CTAButton href={contentRoute(s1Hero.primaryCta.href)}>{s1Hero.primaryCta.label}</CTAButton>
               <CTAButton
-                href={s1Hero.secondaryCta.href}
+                href={contentRoute(s1Hero.secondaryCta.href)}
                 target={isExternalHref(s1Hero.secondaryCta.href) ? "_blank" : undefined}
                 variant="ghost"
               >
@@ -129,7 +130,7 @@ export async function HomeView({ content }: { content: HomeContent }) {
               ))}
             </div>
             <CTAButton
-              href={starter.cta.href}
+              href={contentRoute(starter.cta.href)}
               target={isExternalHref(starter.cta.href) ? "_blank" : undefined}
               variant="ghost"
               className="w-full text-center sm:w-fit shrink-0"
@@ -202,7 +203,7 @@ export async function HomeView({ content }: { content: HomeContent }) {
                 <a
                   href={item.sourceHref}
                   target={isExternalHref(item.sourceHref) ? "_blank" : undefined}
-                  rel={isExternalHref(item.sourceHref) ? "noopener noreferrer" : undefined}
+                  rel={isExternalHref(item.sourceHref) ? "noopener" : undefined}
                   className="mt-auto text-xs text-[color:var(--link)]"
                 >
                   <time className="font-mono">{item.measuredAt}</time>
@@ -231,7 +232,7 @@ export async function HomeView({ content }: { content: HomeContent }) {
                 key={item.title}
                 href={item.href}
                 target={isExternal ? "_blank" : undefined}
-                rel={isExternal ? "noopener noreferrer" : undefined}
+                rel={isExternal ? "noopener" : undefined}
                 className="p-6 sm:p-7 flex min-h-72 flex-col"
                 glow={ROUTE_GLOW[i] ?? "none"}
               >
@@ -264,7 +265,7 @@ export async function HomeView({ content }: { content: HomeContent }) {
                 key={col.name}
                 href={col.repoHref}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="noopener"
                 className="p-6 flex flex-col"
               >
                 <h3 className="text-xl font-bold mb-3">{col.name}</h3>
@@ -334,22 +335,25 @@ export async function HomeView({ content }: { content: HomeContent }) {
                     {item.result}
                   </p>
                 </div>
+                {/* 證據連結是 text-xs 行內字，點擊區只有約 16px 高。行內上下 padding 不改行高、不推版面，但算點擊區：
+                    上面吃 mt-4 的 16px 空白拿 14px；下面拿 14px，落在 CardLink 的 pt-6（24px）裡，碰不到它的文字。
+                    z-10 讓它蓋在整卡連結的 ::after 上面，所以這 28px 歸證據連結。 */}
                 <p className="mt-4 text-xs text-[color:var(--fg-1)]">
                   {s4OpenSource.labels.evidence}
                   {prefixGap(s4OpenSource.labels.evidence)}
                   <a
                     href={item.evidence.href}
                     target={isExternalHref(item.evidence.href) ? "_blank" : undefined}
-                    rel={isExternalHref(item.evidence.href) ? "noopener noreferrer" : undefined}
-                    className="relative z-10 underline underline-offset-2 text-[color:var(--link)]"
+                    rel={isExternalHref(item.evidence.href) ? "noopener" : undefined}
+                    className="relative z-10 py-[14px] underline underline-offset-2 text-[color:var(--link)]"
                   >
                     {item.evidence.label}
                   </a>
                 </p>
                 <CardLink
-                  href={item.href}
+                  href={contentRoute(item.href)}
                   target={isExternal ? "_blank" : undefined}
-                  rel={isExternal ? "noopener noreferrer" : undefined}
+                  rel={isExternal ? "noopener" : undefined}
                   className="mt-auto pt-6 text-sm font-semibold text-[color:var(--link)] after:absolute after:inset-0 after:rounded-xl"
                 >
                   {isExternal ? s4OpenSource.labels.repoLink : s4OpenSource.labels.entryLink}
@@ -368,9 +372,9 @@ export async function HomeView({ content }: { content: HomeContent }) {
 
         <div className={`${s4OpenSource.casesNote ? "mt-6" : "mt-8"} flex flex-wrap gap-3`}>
           {s4OpenSource.casesCta ? (
-            <CTAButton href={s4OpenSource.casesCta.href}>{s4OpenSource.casesCta.label}</CTAButton>
+            <CTAButton href={contentRoute(s4OpenSource.casesCta.href)}>{s4OpenSource.casesCta.label}</CTAButton>
           ) : null}
-          <CTAButton href={s4OpenSource.allCta.href} variant="ghost">
+          <CTAButton href={contentRoute(s4OpenSource.allCta.href)} variant="ghost">
             {s4OpenSource.allCta.label}
           </CTAButton>
         </div>
@@ -417,7 +421,7 @@ export async function HomeView({ content }: { content: HomeContent }) {
           className="px-5 sm:px-6 py-16 md:py-20 max-w-5xl mx-auto w-full"
         >
           <SectionHeader title={s6Collab.title}>{s6Collab.body}</SectionHeader>
-          <CTAButton href={s6Collab.cta.href}>{s6Collab.cta.label}</CTAButton>
+          <CTAButton href={contentRoute(s6Collab.cta.href)}>{s6Collab.cta.label}</CTAButton>
         </section>
       ) : null}
     </main>

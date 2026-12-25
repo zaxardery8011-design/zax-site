@@ -67,14 +67,16 @@ const contactItems = [
 
 export default function Products() {
   return (
-    <main className="flex flex-col w-full overflow-x-hidden">
+    <main id="main" className="flex flex-col w-full overflow-x-hidden">
       <PageHero
         badge="PRODUCTS · 合利鑫科技"
         title={
           <>
-            <span className="steel-text">合利鑫科技有限公司</span>
-            <br />
-            監控器材 · 影音對講 · 商用音響 · 工程服務
+            {/* Two block lines instead of <br />: Chromium does not apply
+                text-wrap: balance to the text after a forced break, so the
+                second line left 工程服務 alone on its own row at 375/768. */}
+            <span className="block steel-text">合利鑫科技有限公司</span>
+            <span className="block">監控器材 · 影音對講 · 商用音響 · 工程服務</span>
           </>
         }
       >
@@ -175,8 +177,10 @@ export default function Products() {
           <a
             href="https://line.me/R/ti/p/@hlc2703600"
             target="_blank"
-            rel="noopener noreferrer"
-            className="text-[color:var(--link)] hover:underline"
+            rel="noopener"
+            // 18px line box -> 44px tap target via a 13px ::before above/below (same as the
+            // open-source contact link); nowrap keeps it one fragment so it also works at 375px.
+            className="relative whitespace-nowrap text-[color:var(--link)] hover:underline before:absolute before:inset-x-0 before:-inset-y-[13px] before:content-['']"
           >
             LINE @hlc2703600
           </a>
@@ -187,9 +191,9 @@ export default function Products() {
       <section className="px-5 sm:px-6 py-12 max-w-5xl mx-auto w-full">
         <Card className="p-6">
           <div className="text-xs tracking-[0.3em] text-[color:var(--label)] mb-4">CONTACT</div>
-          <div className="grid md:grid-cols-2 gap-4 text-sm">
+          <div className="grid md:grid-cols-2 gap-x-4 text-sm">
             {contactItems.map((item) => (
-              <div key={item.label} className="flex gap-3">
+              <div key={item.label} className="flex min-h-11 items-center gap-3">
                 <span className="text-[color:var(--fg-2)] w-20 shrink-0 text-xs">
                   {item.label}
                 </span>
@@ -197,8 +201,8 @@ export default function Products() {
                   <a
                     href={item.href}
                     target={item.href.startsWith("http") ? "_blank" : undefined}
-                    rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    className="text-[color:var(--link)] hover:underline"
+                    rel={item.href.startsWith("http") ? "noopener" : undefined}
+                    className="inline-flex min-h-11 items-center text-[color:var(--link)] hover:underline"
                   >
                     {item.value}
                   </a>

@@ -1,3 +1,4 @@
+import type { Route } from "next";
 // 內容合約：B 管框架（app/**），A 管內容（content/**）。
 // 每個語系的內容檔都必須滿足這裡的型別——英文少填一個必填欄位，npm run build 就會在型別檢查失敗，
 // 不會上線半翻譯的頁。欄位名稱對應 plans/zax_site/framework_spec_v1 §3。
@@ -7,7 +8,7 @@ export type Locale = "zh-Hant" | "en";
 
 export type LinkText = {
   label: string;
-  href: string;
+  href: Route;
 };
 
 export type PageMeta = {
@@ -44,7 +45,7 @@ export type LayoutContent = {
     brand: string;
     items: string[];
     copyright: string;
-    social: { kind: SocialKind; href: string; label: string }[];
+    social: { kind: SocialKind; href: Route; label: string }[];
     visitorLabel: string;
     visitorPlaceholder: string;
   };
@@ -57,7 +58,7 @@ export type HomeRouteCard = {
   title: string;
   body: string;
   cta: string;
-  href: string;
+  href: Route;
 };
 
 export type HomeCaseCard = {
@@ -65,12 +66,12 @@ export type HomeCaseCard = {
   /** GitHub owner/name，星數與最近更新由 B 回源帶出 */
   repo: string;
   license: string;
-  href: string;
+  href: Route;
   pitch: string;
   method: string;
   result: string;
   /** 一個點得到的證據：看的人點下去能自己確認，不是我們的自述（2026-09-23 A 提、B 實作） */
-  evidence: { label: string; href: string };
+  evidence: { label: string; href: Route };
 };
 
 export type HomeContent = {
@@ -176,7 +177,7 @@ export type OpenSourceRepo = {
   start: string;
   startNote: string;
   /** 一個點得到的證據：看的人點下去能自己確認，不是我們的自述（2026-09-23 A 提、B 實作） */
-  evidence: { label: string; href: string };
+  evidence: { label: string; href: Route };
 };
 
 export type OpenSourceContent = {
@@ -203,14 +204,14 @@ export type OpenSourceContent = {
     evidence: string;
   };
   allRepos: {
-    href: string;
+    href: Route;
     badge: string;
     title: string;
     body: string;
   };
   /** 可選：收尾第二張卡，往內導向實戰案例頁；未填則收尾只有 GitHub 一張 */
   casesCard?: {
-    href: string;
+    href: Route;
     badge: string;
     title: string;
     body: string;

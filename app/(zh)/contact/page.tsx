@@ -15,7 +15,7 @@ export const metadata = pageMetadata({
 
 export default function Contact() {
   return (
-    <main className="flex flex-col w-full overflow-x-hidden">
+    <main id="main" className="flex flex-col w-full overflow-x-hidden">
       <ServicePackages />
 
       {/* ── Contact ── */}
@@ -29,12 +29,12 @@ export default function Contact() {
           titleClassName="mb-6"
         />
         <Card className="p-6 max-w-2xl">
-          <div className="space-y-4 text-sm">
+          <div className="text-sm">
             <div className="flex items-baseline gap-3">
               <span className="text-[color:var(--fg-2)] w-20 text-xs">Email</span>
               <a
                 href={`mailto:${EMAIL}`}
-                className="text-[color:var(--link)] hover:underline"
+                className="inline-flex min-h-11 items-center text-[color:var(--link)] hover:underline"
               >
                 {EMAIL}
               </a>
@@ -44,21 +44,21 @@ export default function Contact() {
               <a
                 href="https://github.com/zaxardery8011-design"
                 target="_blank"
-                rel="noopener noreferrer"
-                className="text-[color:var(--link)] hover:underline"
+                rel="noopener"
+                className="inline-flex min-h-11 items-center text-[color:var(--link)] hover:underline"
               >
                 @zaxardery8011-design
               </a>
             </div>
             <div className="flex items-baseline gap-3">
               <span className="text-[color:var(--fg-2)] w-20 text-xs">LINE 個人</span>
-              <a href="https://line.me/R/ti/p/~zaxvip888" target="_blank" rel="noopener noreferrer" className="text-[color:var(--link)] hover:underline">~zaxvip888</a>
+              <a href="https://line.me/R/ti/p/~zaxvip888" target="_blank" rel="noopener" className="inline-flex min-h-11 items-center text-[color:var(--link)] hover:underline">~zaxvip888</a>
             </div>
             <div className="flex items-baseline gap-3">
               <span className="text-[color:var(--fg-2)] w-20 text-xs">LINE 實驗室</span>
-              <a href="https://line.me/R/ti/p/@395jcpsb" target="_blank" rel="noopener noreferrer" className="text-[color:var(--link)] hover:underline">@395jcpsb</a>
+              <a href="https://line.me/R/ti/p/@395jcpsb" target="_blank" rel="noopener" className="inline-flex min-h-11 items-center text-[color:var(--link)] hover:underline">@395jcpsb</a>
             </div>
-            <div className="flex items-baseline gap-3">
+            <div className="flex min-h-11 items-center gap-3">
               <span className="text-[color:var(--fg-2)] w-20 text-xs">所在</span>
               <span>台灣</span>
             </div>
