@@ -100,13 +100,13 @@ const REAL_CASES: RealCase[] = [
       verified: "暫停服務，重開時另行公告",
       pending: "恢復時間未定",
     },
-    title: "LINC。遠端 VM 群監控儀表板",
+    title: "LINC（暫停中）。遠端 VM 群監控儀表板",
     description: (
       <>
         幫客戶裝完 VM 之後,下一個真實痛點是「人眼盯不過來幾十台機器」。
         LINC 原用來把自架 VM 群的畫面集中到一個瀏覽器頁面,
         拖拉分類、看狀態，並以 AI 視覺辨識協助發現狀況。
-        入口 lc.zaxtw.com 目前暫停中。台數、是否付費、審核要幾天，這頁沒有附公開收據，先不要寫死。
+        入口 lc.zaxtw.com 目前暫停中。
       </>
     ),
     footer: (
@@ -434,7 +434,7 @@ export default async function Cases() {
             <div>
               <div className="text-[color:var(--fg-2)] text-xs mb-1">BLOCKER</div>
               <div className="text-[color:var(--fg-0)]">
-                審核才會卡住，程式本身還在 demo。審核要幾天，這頁沒有附公開收據，先不要寫死。
+                審核才會卡住，程式本身還在 demo。
               </div>
             </div>
             <div>
@@ -446,7 +446,7 @@ export default async function Cases() {
           </div>
         </Card>
         <p className="text-xs text-[color:var(--fg-2)]">
-          台數、是否付費、審核要幾天，這頁沒有附公開收據，先不要寫死。審核才會卡住，程式本身還在 demo。
+          審核才會卡住，程式本身還在 demo。
         </p>
       </section>
 
