@@ -107,7 +107,7 @@ function homeSection(h: HomeContent): string[] {
   if (h.s3Governance) {
     out.push(`## ${h.s3Governance.title}`, "");
     for (const col of h.s3Governance.columns) {
-      out.push(`- ${link({ label: col.name, href: col.repoHref })}: ${col.line}`);
+      out.push(`- [${col.name}](${absoluteUrl(col.repoHref)}): ${col.line}`);
     }
     out.push("");
   }
