@@ -1,4 +1,4 @@
-import type { MetadataRoute } from "next";
+import type { MetadataRoute, Route } from "next";
 import { enReady } from "@/app/lib/en-ready";
 import { absoluteUrl, bilingualAlternates } from "@/app/lib/metadata";
 import { layout as zhLayout } from "@/content/zh-Hant/layout";
@@ -14,12 +14,13 @@ import { layout as zhLayout } from "@/content/zh-Hant/layout";
 // 各頁 git 時間也不用：部署平台的 clone 可能是淺的，拿到的時間不可靠。寧可不給，不給錯的。
 
 // 中英成對的頁：與各頁 metadata 的 bilingualAlternates(...) 同一組。
-const EN_PAIRS: { zh: string; en: string; ready: boolean }[] = [
+// Route 型別（typedRoutes）：路徑打錯 next build 失敗，不會把不存在的頁送進 sitemap。
+const EN_PAIRS: { zh: Route; en: Route; ready: boolean }[] = [
   { zh: "/", en: "/en", ready: enReady.home },
   { zh: "/open-source", en: "/en/open-source", ready: enReady.openSource },
 ];
 
-function languages(zh: string, en: string) {
+function languages(zh: Route, en: Route) {
   return Object.fromEntries(
     Object.entries(bilingualAlternates(zh, en)).map(([k, v]) => [k, absoluteUrl(v)]),
   );

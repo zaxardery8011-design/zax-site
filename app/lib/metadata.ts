@@ -1,4 +1,4 @@
-import type { Metadata, Viewport } from "next";
+import type { Metadata, Route, Viewport } from "next";
 import type { LayoutContent } from "@/content/schema";
 
 export const SITE_URL = "https://www.zax.com.tw";
@@ -10,7 +10,9 @@ export function absoluteUrl(href: string): string {
 }
 
 // hreflang：一頁同時有中英版時，兩語系都掛同一組 languages；x-default 指中文。
-export function bilingualAlternates(zhPath: string, enPath: string) {
+// 2026-12-25：參數收 Route（typedRoutes），canonical／hreflang 的路徑打錯或頁面被刪，next build 直接失敗。
+// 這類錯誤在畫面上看不到（不會有 404 連結可點），只有搜尋引擎會收到錯的網址。
+export function bilingualAlternates(zhPath: Route, enPath: Route) {
   return {
     "zh-Hant": zhPath,
     en: enPath,
@@ -47,8 +49,8 @@ export function pageMetadata({
 }: {
   title: string;
   description: string;
-  /** 站內絕對路徑,例如 "/cases"。canonical 與 og:url 共用。 */
-  path: string;
+  /** 站內絕對路徑,例如 "/cases"。canonical 與 og:url 共用。Route 型別:打錯路徑 next build 失敗。 */
+  path: Route;
   /** 有另一語系版本時傳 bilingualAlternates(...)，輸出 hreflang */
   languages?: Record<string, string>;
   ogLocale?: string;
