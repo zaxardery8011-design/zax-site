@@ -65,6 +65,7 @@ const nextConfig: NextConfig = {
   },
   async redirects() {
     return [
+      { source: "/live1227", destination: "/live1227.html", permanent: false },
       { source: "/tw", destination: "/products", permanent: true },
       { source: "/tw/product", destination: "/products", permanent: true },
       { source: "/tw/product/:path*", destination: "/products", permanent: true },
