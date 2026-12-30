@@ -4,14 +4,14 @@ import { pageMetadata } from "@/app/lib/metadata";
 export const metadata = pageMetadata({
   title: "產品專區 · 合利鑫科技 | ZAX",
   description:
-    "硬體產品線由關係企業合利鑫科技供應:監控器材經銷批發、IP 網路型影音對講系統、商用音響與現場工程服務,服務台南及南部地區。規格問現場才準。",
+    "硬體產品線由關係企業合利鑫科技供應:監控器材經銷批發、IP 網路型影音對講系統、商用音響與周邊配件,服務台南及南部地區。規格問現場才準。",
   path: "/products",
 });
 
 const serviceItems = [
   {
     title: "監控器材經銷批發",
-    desc: "提供監控器材供應、批發與現場工程銜接，服務台南及南部地區。",
+    desc: "提供監控器材供應與批發，服務台南及南部地區。",
   },
   {
     title: "IP 網路型影音保全對講機系統",
@@ -24,10 +24,6 @@ const serviceItems = [
   {
     title: "周邊配件",
     desc: "供應監控、影音對講、商用音響相關周邊配件與耗材。",
-  },
-  {
-    title: "工程服務",
-    desc: "從需求確認、設備配置到現場建置，提供南部地區工程服務。",
   },
 ];
 
@@ -74,15 +70,15 @@ export default function Products() {
           <>
             {/* Two block lines instead of <br />: Chromium does not apply
                 text-wrap: balance to the text after a forced break, so the
-                second line left 工程服務 alone on its own row at 375/768. */}
+                second line left its last item alone on its own row at 375/768. */}
             <span className="block steel-text">合利鑫科技有限公司</span>
-            <span className="block">監控器材 · 影音對講 · 商用音響 · 工程服務</span>
+            <span className="block">監控器材 · 影音對講 · 商用音響 · 周邊配件</span>
           </>
         }
       >
         <p className="mb-6">
           ZAX 提供 AI 落地服務，硬體產品線由關係企業「合利鑫科技」供應。
-          這裡把分工講清楚：ZAX 做服務落地，合利鑫做產品供應與工程建置。
+          這裡把分工講清楚：ZAX 做服務落地，合利鑫做產品供應與批發。
         </p>
         <div className="flex flex-wrap gap-3 text-sm text-[color:var(--fg-1)]">
           <span className="px-3 py-1.5 rounded-md btn-ghost">統一編號 64906121</span>
@@ -218,14 +214,14 @@ export default function Products() {
       <section className="px-5 sm:px-6 py-20 max-w-5xl mx-auto w-full">
         <Card className="p-8" glow="secondary">
           <p className="text-[color:var(--fg-0)] text-lg md:text-xl mb-6 leading-relaxed">
-            需要監控器材、影音對講、商用音響或南部工程服務，可直接聯絡合利鑫科技確認產品與現場需求。
+            需要監控器材、影音對講或商用音響，可直接聯絡合利鑫科技確認產品與規格。
           </p>
           <CTAButton
             href="https://line.me/R/ti/p/@hlc2703600"
             target="_blank"
             className="inline-block"
           >
-            詢問產品與工程服務 →
+            詢問產品 →
           </CTAButton>
         </Card>
       </section>
