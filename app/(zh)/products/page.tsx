@@ -127,21 +127,6 @@ export default function Products() {
       </section>
 
       <section className="px-5 sm:px-6 py-12 max-w-5xl mx-auto w-full">
-        <Card className="p-6" glow="primary">
-          <SectionHeader
-            badge="PROJECTS"
-            descriptionClassName="hidden"
-            headingClassName="text-2xl md:text-3xl font-bold mb-4"
-            title="南部工程實績"
-          />
-          <p className="text-[color:var(--fg-1)] leading-relaxed max-w-3xl">
-            服務台南及南部地區社區大樓、店面、工廠、校園等場域之監控、影音對講與廣播系統建置。
-            個案的業主名稱與金額不在這頁揭露。要確認做過哪些場域,直接打電話問比較快。
-          </p>
-        </Card>
-      </section>
-
-      <section className="px-5 sm:px-6 py-12 max-w-5xl mx-auto w-full">
         <SectionHeader
           badge="PRODUCT LINE"
           descriptionClassName="mb-8"
