@@ -48,7 +48,7 @@ export const openSource: OpenSourceContent = {
         "對 AI 工作節點的 SOP 執行做靜態規則審計,治長時間運行的「指令漂移」與工作紀律失修。",
       start: "/plugin marketplace add zaxardery8011-design/soplint",
       startNote:
-        "在 Claude Code 裡輸入這行即可;不用 plugin 就 clone repo 改 soplint.config.json。",
+        "在 Claude Code 裡輸入這行即可;不用 plugin 就 clone repo 改 soplint.config.json。需要 PowerShell 7。",
       evidence: {
         label: "測試在 GitHub Actions，連結在這。過不過以那個頁面當下的結果為準。",
         href: "https://github.com/zaxardery8011-design/soplint/actions",
@@ -63,9 +63,9 @@ export const openSource: OpenSourceContent = {
       pitch:
         "LINE 原生 AI 分身框架。填 env、人格與知識檔就能上線,可用自己的模型 API key 在雲端與本地模型之間切換。",
       start:
-        "git clone https://github.com/zaxardery8011-design/line-persona\nnpm install\nnpm start",
+        "git clone https://github.com/zaxardery8011-design/line-persona\ncd line-persona\nnpm install\nnpm start",
       startNote:
-        "要先準備:LINE Developers 的 Messaging API channel(channel access token 與 channel secret)、一個模型 API key(OpenAI 相容即可,或改用本地模型),Node 18 以上,以及一個對外連得到的 webhook 網址。",
+        "要用你自己的 LINE 官方帳號和模型 API key，改用本機模型就不用 key。還要 LINE Developers 的 Messaging API channel（channel access token 與 channel secret）、Node 20 以上，以及一個對外連得到的 webhook 網址。不會寫程式可以直接叫 AI 讀 AGENTS.md 幫你架。",
       evidence: {
         label: "加 LINE 直接跟跑起來的分身聊",
         href: "https://line.me/R/ti/p/@395jcpsb",
@@ -126,8 +126,8 @@ export const openSource: OpenSourceContent = {
       pitch:
         "別讓 AI 說謊!基於 MCP 的本地遙測閘道,讓自動化 Client 回報「完成」時必須用真實檔案與時間戳記證明。",
       start:
-        "git clone https://github.com/zaxardery8011-design/execution-proofs\nnpm install\nnpm run build",
-      startNote: "build 完把 server 加進你的 MCP client 設定檔。",
+        "git clone https://github.com/zaxardery8011-design/execution-proofs\ncd execution-proofs\nnpm install\nnpm run build",
+      startNote: "需要 Node 20。build 完把 server 加進你的 MCP client 設定檔。",
       evidence: {
         label: "測試檔，clone 後 npm test 自己跑",
         href: "https://github.com/zaxardery8011-design/execution-proofs/blob/main/test/core.test.ts",
@@ -157,7 +157,7 @@ export const openSource: OpenSourceContent = {
       pitch:
         "已封存。規格加 PoC，mock 可跑。不再加功能。",
       start:
-        "git clone https://github.com/zaxardery8011-design/hyperv-mcp\npip install mcp\npython tests\\mock_server_test.py",
+        "git clone https://github.com/zaxardery8011-design/hyperv-mcp\ncd hyperv-mcp\npip install mcp\npython tests\\mock_server_test.py",
       startNote: "mock 模式不用管理員權限、不用裝 Hyper-V。",
       evidence: {
         label: "測試在 GitHub Actions，連結在這。過不過以那個頁面當下的結果為準。",
@@ -188,7 +188,7 @@ export const openSource: OpenSourceContent = {
       kind: "external",
       pitch: "已封存。Telegram 收 YouTube 網址，Markdown 寫到你自己的電腦。不再加功能。",
       start:
-        "git clone https://github.com/zaxardery8011-design/dataflywheel\npip install -r requirements.txt",
+        "git clone https://github.com/zaxardery8011-design/dataflywheel\ncd dataflywheel\npip install -r requirements.txt",
       startNote: "需要 ffmpeg 與自己的 Gemini key。",
       evidence: {
         label: "測試檔，clone 後 pytest 自己跑",
@@ -218,7 +218,7 @@ export const openSource: OpenSourceContent = {
       pitch:
         "真寵物照片→AI影片→去背→Electron 透明桌寵;換照片就生整套動作庫。示範滑鼠穿透與局部像素碰撞。",
       start:
-        "git clone https://github.com/zaxardery8011-design/my-desktop-pet\nnpm install\nnpm start",
+        "git clone https://github.com/zaxardery8011-design/my-desktop-pet\ncd my-desktop-pet\nnpm install\nnpm start",
       startNote: "",
       evidence: {
         label: "整套動作圖（12 組）",
@@ -232,7 +232,7 @@ export const openSource: OpenSourceContent = {
       license: "MIT",
       kind: "external",
       pitch:
-        "由工作節點自主疊代開發的網頁生活模擬器，6 月間每 30 分鐘提交一輪，現已停更、線上仍可玩。",
+        "作者是 GitHub 帳號 tingyi365。由 AI 自主疊代開發的網頁生活模擬器，6 月間每 30 分鐘提交一輪，現已停更、線上仍可玩。",
       start: "git clone https://github.com/tingyi365/earthlife",
       startNote:
         "單一 HTML 檔、無框架無 build,直接開 index.html;或線上玩 earthlife.pages.dev。",

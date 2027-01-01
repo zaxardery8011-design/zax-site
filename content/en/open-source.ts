@@ -51,7 +51,7 @@ export const openSource: OpenSourceContent = {
         "Static SOP audit for AI work nodes. It catches instruction drift.",
       start: "/plugin marketplace add zaxardery8011-design/soplint",
       startNote:
-        "Run this inside Claude Code; if you do not want the plugin path, clone the repo and edit soplint.config.json.",
+        "Run this inside Claude Code; if you do not want the plugin path, clone the repo and edit soplint.config.json. Requires PowerShell 7.",
       evidence: {
         label: "Tests are on GitHub Actions. The link is here. Pass or fail is whatever that page shows now.",
         href: "https://github.com/zaxardery8011-design/soplint/actions",
@@ -66,9 +66,9 @@ export const openSource: OpenSourceContent = {
       // README 核心工具鏈表（取第一句）
       pitch: "BYO-AI LINE clone framework. This is how the stack reaches real users.",
       start:
-        "git clone https://github.com/zaxardery8011-design/line-persona\nnpm install\nnpm start",
+        "git clone https://github.com/zaxardery8011-design/line-persona\ncd line-persona\nnpm install\nnpm start",
       startNote:
-        "You need: a LINE Messaging API channel from LINE Developers (channel access token and channel secret), a model API key (any OpenAI-compatible endpoint, or a local model instead), Node 18+, and a publicly reachable webhook URL.",
+        "Use your own LINE official account and a model API key. A local model does not need a key. You also need a LINE Messaging API channel from LINE Developers (channel access token and channel secret), Node 20+, and a publicly reachable webhook URL. If you don't code, have your AI read AGENTS.md and set it up for you.",
       evidence: { label: "Chat with a live one on LINE", href: "https://line.me/R/ti/p/@395jcpsb" },
     },
     {
@@ -130,8 +130,8 @@ export const openSource: OpenSourceContent = {
       pitch:
         "MCP telemetry gateway. Forces agents to prove done with real files and timestamps.",
       start:
-        "git clone https://github.com/zaxardery8011-design/execution-proofs\nnpm install\nnpm run build",
-      startNote: "After the build, add the server to your MCP client config.",
+        "git clone https://github.com/zaxardery8011-design/execution-proofs\ncd execution-proofs\nnpm install\nnpm run build",
+      startNote: "Requires Node 20. After the build, add the server to your MCP client config.",
       evidence: {
         label: "Clone the repo and run npm test",
         href: "https://github.com/zaxardery8011-design/execution-proofs/blob/main/test/core.test.ts",
@@ -161,7 +161,7 @@ export const openSource: OpenSourceContent = {
       pitch:
         "Archived. Spec plus a PoC. Mock mode runs. No new features.",
       start:
-        "git clone https://github.com/zaxardery8011-design/hyperv-mcp\npip install mcp\npython tests\\mock_server_test.py",
+        "git clone https://github.com/zaxardery8011-design/hyperv-mcp\ncd hyperv-mcp\npip install mcp\npython tests\\mock_server_test.py",
       startNote: "Mock mode needs no admin rights and no Hyper-V role.",
       evidence: {
         label: "Tests are on GitHub Actions. The link is here. Pass or fail is whatever that page shows now.",
@@ -194,7 +194,7 @@ export const openSource: OpenSourceContent = {
       pitch:
         "Archived. Telegram takes a YouTube URL. Markdown is written to your own computer. No new features.",
       start:
-        "git clone https://github.com/zaxardery8011-design/dataflywheel\npip install -r requirements.txt",
+        "git clone https://github.com/zaxardery8011-design/dataflywheel\ncd dataflywheel\npip install -r requirements.txt",
       startNote: "Requires ffmpeg and your own Gemini key.",
       evidence: {
         label: "Test file: clone the repo and run pytest",
@@ -225,7 +225,7 @@ export const openSource: OpenSourceContent = {
       // README「All repos」
       pitch: "turn your real pet photo into an animated transparent desktop companion.",
       start:
-        "git clone https://github.com/zaxardery8011-design/my-desktop-pet\nnpm install\nnpm start",
+        "git clone https://github.com/zaxardery8011-design/my-desktop-pet\ncd my-desktop-pet\nnpm install\nnpm start",
       startNote: "",
       evidence: {
         label: "The full animation set (12 moves)",
@@ -239,7 +239,7 @@ export const openSource: OpenSourceContent = {
       license: "MIT",
       kind: "external",
       pitch:
-        "A web life simulator developed entirely by an autonomous work node. It shipped a round every 30 minutes through June; development has stopped, but it is still playable online.",
+        "The author is GitHub account tingyi365. A web life simulator developed by an autonomous AI. It shipped a round every 30 minutes through June; development has stopped, but it is still playable online.",
       start: "git clone https://github.com/tingyi365/earthlife",
       startNote:
         "Single HTML file, no framework, no build. Open index.html directly, or play online at earthlife.pages.dev.",
